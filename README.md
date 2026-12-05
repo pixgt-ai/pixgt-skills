@@ -24,10 +24,10 @@
 </p>
 
 <p align="center">
-  <a href="https://www.pixgt.com"><img src="https://img.shields.io/badge/Global%20Site-www.pixgt.com-1D4ED8?style=for-the-badge" alt="PixGT Global"></a>
-  <a href="https://www.pixgt.cn"><img src="https://img.shields.io/badge/China%20Site-流光AI%20pixgt.cn-2563EB?style=for-the-badge" alt="流光AI China"></a>
-  <a href="https://docs.pixgt.com"><img src="https://img.shields.io/badge/API%20Docs-docs.pixgt.com-0EA5E9?style=for-the-badge" alt="Global API Docs"></a>
-  <a href="https://docs.pixgt.cn"><img src="https://img.shields.io/badge/国内文档-docs.pixgt.cn-0284C7?style=for-the-badge" alt="China API Docs"></a>
+  <a href="https://www.pixgt.com"><img src="https://img.shields.io/badge/Global-pixgt.com-1D4ED8?style=for-the-badge" alt="PixGT Global"></a>
+  <a href="https://www.pixgt.cn"><img src="https://img.shields.io/badge/China-流光AI%20pixgt.cn-2563EB?style=for-the-badge" alt="流光AI China"></a>
+  <a href="https://docs.pixgt.com"><img src="https://img.shields.io/badge/Docs-docs.pixgt.com-0EA5E9?style=for-the-badge" alt="Global API Docs"></a>
+  <a href="https://docs.pixgt.cn"><img src="https://img.shields.io/badge/中文文档-docs.pixgt.cn-0284C7?style=for-the-badge" alt="China API Docs"></a>
 </p>
 
 <p align="center">
@@ -220,16 +220,16 @@ Instant single-purpose tools with zero prompting: <strong>Virtual Try-On</strong
 ## How It Works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["AI Agent / Terminal<br/>Claude Code · Codex · Cursor · Antigravity"] -->|"Natural prompt or CLI"| B["skills/pixgt/scripts/pixgt.py<br/>Zero-Dep Python 3.8+"]
     C["CSV / JSON SKU Catalog"] -->|"pixgt batch --concurrency 3"| B
 
     subgraph Safety["Built-In Production Guardrails"]
-      B --> D["1. Auto Region Route<br/>pixgt_gl_ → api.pixgt.com<br/>pixgt_cn_ → api.pixgt.cn"]
-      D --> E["2. SHA-256 Upload Dedup<br/>& Free --estimate-only"]
-      E --> F["3. Idempotency-Key Guard<br/>Never Double-Charges"]
+      direction LR
+      D["1. Auto Region Route<br/>pixgt_gl_ → api.pixgt.com<br/>pixgt_cn_ → api.pixgt.cn"] --> E["2. SHA-256 Upload Dedup<br/>& Free --estimate-only"] --> F["3. Idempotency-Key Guard<br/>Never Double-Charges"]
     end
 
+    B --> D
     F -->|"HTTPS Open API v1"| G["PixGT / 流光AI Engine<br/>suite · image · video"]
     G -->|"Auto-Refresh 24h Signed URLs"| H["Local Output Folder<br/>Listings · Videos · batch_report.json"]
     G -.->|"Optional Webhook"| I["Offline HMAC Verify<br/>pixgt webhook-verify"]
@@ -334,24 +334,24 @@ Pass `--json` on any command for clean machine-readable JSON on `stdout` (progre
 
 ```text
 pixgt-skills/
-├── README.md                            # English overview & showcase
-├── README_CN.md                         # 简体中文说明与效果展示
-├── LICENSE                              # MIT License
-├── SECURITY.md                          # Security policy & key hygiene
+├── README.md                    # English overview & showcase
+├── README_CN.md                 # 简体中文说明与效果展示
+├── LICENSE                      # MIT License
+├── SECURITY.md                  # Security policy & key hygiene
 ├── docs/
-│   └── assets/                          # Brand lockups, hero banners, showcase cards & demo GIFs
+│   └── assets/                  # Logos, banners, showcase cards & GIFs
 ├── skills/
 │   └── pixgt/
-│       ├── SKILL.md                     # Agent Skill instructions (lean & token-efficient)
+│       ├── SKILL.md             # Agent Skill spec (lean & fast)
 │       ├── scripts/
-│       │   └── pixgt.py                 # Zero-dependency Python 3.8+ CLI
+│       │   └── pixgt.py         # Zero-dependency Python 3.8+ CLI
 │       └── references/
-│           ├── api-reference.md         # Full enums, size rules, limits & error codes
-│           └── workflows.md             # Multi-step pipelines, CSV/JSON schemas & recovery recipes
+│           ├── api-reference.md # Enums, size rules, limits & error codes
+│           └── workflows.md     # Pipelines, batch schemas & recovery
 ├── scripts/
-│   └── security_check.py                # Pre-publish secret, endpoint & hygiene scanner
+│   └── security_check.py        # Secret, endpoint & hygiene scanner
 └── tests/
-    └── test_pixgt_cli.py                # Offline end-to-end mock test suite
+    └── test_pixgt_cli.py        # Offline end-to-end mock test suite
 ```
 
 ## Development & Verification

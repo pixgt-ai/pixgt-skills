@@ -222,16 +222,16 @@ python3 skills/pixgt/scripts/pixgt.py video \
 ## 工作原理与安全防重架构
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["AI Agent / 本地终端<br/>Claude Code · Codex · Cursor · Antigravity"] -->|"自然语言或命令行"| B["skills/pixgt/scripts/pixgt.py<br/>零依赖 Python 3.8+"]
     C["CSV / JSON 多 SKU 清单"] -->|"pixgt batch --concurrency 3"| B
 
     subgraph Safety["内置生产级安全与容错"]
-      B --> D["1. Key 前缀自动分流<br/>pixgt_cn_ → api.pixgt.cn<br/>pixgt_gl_ → api.pixgt.com"]
-      D --> E["2. SHA-256 上传去重<br/>& 免费 --estimate-only 报价"]
-      E --> F["3. Idempotency-Key 幂等锁<br/>网络抖动绝不重复扣费"]
+      direction LR
+      D["1. Key 前缀自动分流<br/>pixgt_cn_ → api.pixgt.cn<br/>pixgt_gl_ → api.pixgt.com"] --> E["2. SHA-256 上传去重<br/>& 免费 --estimate-only 报价"] --> F["3. Idempotency-Key 幂等锁<br/>网络抖动绝不重复扣费"]
     end
 
+    B --> D
     F -->|"HTTPS Open API v1"| G["流光AI / PixGT 引擎<br/>suite · image · video"]
     G -->|"403 链接过期自动续签"| H["本地成品目录<br/>商拍套图 · 视频 · batch_report.json"]
     G -.->|"可选 Webhook 推送"| I["离线验签<br/>pixgt webhook-verify"]
@@ -335,24 +335,24 @@ python3 skills/pixgt/scripts/pixgt.py batch ./skus.csv -o ./outputs/batch --resu
 
 ```text
 pixgt-skills/
-├── README.md                            # 英文主页与效果展示
-├── README_CN.md                         # 简体中文主页与效果展示
-├── LICENSE                              # MIT 开源协议
-├── SECURITY.md                          # 安全规范与密钥管理
+├── README.md                    # 英文主页与效果展示
+├── README_CN.md                 # 简体中文主页与效果展示
+├── LICENSE                      # MIT 开源协议
+├── SECURITY.md                  # 安全规范与密钥管理
 ├── docs/
-│   └── assets/                          # 品牌 Logo、首屏横幅、实拍效果展板与动态演示 GIF
+│   └── assets/                  # Logo、首屏横幅、实拍展板与演示 GIF
 ├── skills/
 │   └── pixgt/
-│       ├── SKILL.md                     # Agent Skill 标准定义（轻量高密度）
+│       ├── SKILL.md             # Agent Skill 标准定义（轻量高密度）
 │       ├── scripts/
-│       │   └── pixgt.py                 # 零依赖 Python 3.8+ CLI
+│       │   └── pixgt.py         # 零依赖 Python 3.8+ CLI
 │       └── references/
-│           ├── api-reference.md         # 完整枚举、尺寸规范、限流与错误码
-│           └── workflows.md             # 电商工作流、CSV/JSON 批量格式与故障恢复
+│           ├── api-reference.md # 完整枚举、尺寸规范、限流与错误码
+│           └── workflows.md     # 电商工作流、批量格式与故障恢复
 ├── scripts/
-│   └── security_check.py                # 发布前密钥、端点与合规自检脚本
+│   └── security_check.py        # 发布前密钥、端点与合规自检脚本
 └── tests/
-    └── test_pixgt_cli.py                # 离线端到端 Mock 单元测试套件
+    └── test_pixgt_cli.py        # 离线端到端 Mock 单元测试套件
 ```
 
 ## 本地自检与测试
