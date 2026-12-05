@@ -50,7 +50,9 @@
 
 > [!TIP]
 > **每日免费试用额度 · 算力充值与开通 API 请前往官网**
+>
 > 登录 **[流光AI 官网（`www.pixgt.cn`）](https://www.pixgt.cn/)** / **[流光AI 网页工作台（`app.pixgt.cn`）](https://app.pixgt.cn/)** 每天均可领取 **50 点每日免费额度**（新用户另享新人体验算力），可直接在线体验商品套图、服装套图与 AI 短视频。
+>
 > 如需**购买/充值算力包**，或开通**企业版获取 Open API Key（`pixgt_cn_` / `pixgt_gl_`）** 用于本仓库 CLI 与 AI Agent 自动化生产，请前往 **[流光AI 官网与工作台开通 →](https://www.pixgt.cn/)**（出海 / 国际版用户请访问 **[PixGT 国际官网与公开定价页 →](https://www.pixgt.com/pricing/)**）。
 
 ---

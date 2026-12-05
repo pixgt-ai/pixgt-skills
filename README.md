@@ -26,10 +26,10 @@
 </p>
 
 <p align="center">
-  <a href="https://www.pixgt.com/"><img src="https://img.shields.io/badge/Try%20Free-www.pixgt.com-2563EB?style=for-the-badge" alt="PixGT Official Website — Free Daily Credits"></a>
-  <a href="https://www.pixgt.com/pricing/"><img src="https://img.shields.io/badge/Pricing%20%26%20API-Get%20Key-0284C7?style=for-the-badge" alt="PixGT Pricing & Enterprise API Plans"></a>
+  <a href="https://www.pixgt.com/"><img src="https://img.shields.io/badge/Try%20Free-pixgt.com-2563EB?style=for-the-badge" alt="PixGT Official Website — Free Daily Credits"></a>
+  <a href="https://www.pixgt.com/pricing/"><img src="https://img.shields.io/badge/Pricing-Get%20API%20Key-0284C7?style=for-the-badge" alt="PixGT Pricing & Enterprise API Plans"></a>
   <a href="https://www.pixgt.cn/"><img src="https://img.shields.io/badge/China-流光AI%20pixgt.cn-1D4ED8?style=for-the-badge" alt="流光AI Mainland China Official Website"></a>
-  <a href="https://docs.pixgt.com/"><img src="https://img.shields.io/badge/API%20Docs-docs.pixgt.com-0F172A?style=for-the-badge" alt="PixGT Open API Documentation"></a>
+  <a href="https://docs.pixgt.com/"><img src="https://img.shields.io/badge/Docs-docs.pixgt.com-0F172A?style=for-the-badge" alt="PixGT Open API Documentation"></a>
 </p>
 
 <p align="center">
@@ -50,7 +50,9 @@
 
 > [!TIP]
 > **Free Daily Credits on Web · Credit Top-Ups & Enterprise API on Our Official Website**
+>
 > Every registered account on **[PixGT Official Website (`www.pixgt.com`)](https://www.pixgt.com/)** / **[PixGT Web Studio](https://app.pixgt.com/)** receives **daily free credits (50 credits/day)** plus new-user bonus credits to try AI product suites, Apparel Set, and showcase videos right in the browser.
+>
 > Need to **purchase credit packs** or activate an **Enterprise plan to issue Open API v1 keys (`pixgt_gl_` / `pixgt_cn_`)** for this CLI & AI Agent skill? Visit **[PixGT Pricing & Plans (`www.pixgt.com/pricing`) →](https://www.pixgt.com/pricing/)** (Mainland China: **[流光AI Official Website (`www.pixgt.cn`) →](https://www.pixgt.cn/)**).
 
 ---
