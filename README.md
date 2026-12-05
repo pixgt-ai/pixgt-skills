@@ -104,7 +104,7 @@ See how PixGT turns a single flat-lay photo into same-model studio shots, street
 <a href="https://static.pixgt.cn/pixgt/media/apparel_suite_promo_wide_en_v2.mp4">▶ Watch 48s Full HD Film (Direct MP4 with sound) →</a>
 </td>
 <td width="50%" valign="top">
-<a href="https://www.pixgt.com/">
+<a href="https://static.pixgt.cn/pixgt/media/pixgt_platform_demo_en_20261010.mp4">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/demo-video-reel.webp">
     <img src="docs/assets/demo-video-reel.gif" width="100%" alt="PixGT AI Generated Commercial Product and Fashion Videos">
@@ -113,7 +113,7 @@ See how PixGT turns a single flat-lay photo into same-model studio shots, street
 <br>
 <strong>Live AI Showcase Videos · Generated via <code>pixgt video</code> &amp; PixGT Studio</strong><br>
 Real unretouched outputs across footwear, skincare, and fashion — smooth orbital camera moves, realistic lighting, and natural fabric motion ready for TikTok, Reels &amp; Amazon.<br>
-<a href="https://www.pixgt.com/">▶ Watch 2:49 Platform Walkthrough →</a>
+<a href="https://static.pixgt.cn/pixgt/media/pixgt_platform_demo_en_20261010.mp4">▶ Watch 2:49 Platform Walkthrough (Direct MP4 with sound) →</a>
 </td>
 </tr>
 </table>
