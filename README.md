@@ -1,35 +1,255 @@
-# PixGT Skills (`pixgt-skills`)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-en-dark.png">
+    <img src="docs/assets/logo-en-light.png" width="380" alt="PixGT Skills — E-Commerce Visual AI">
+  </picture>
+</p>
 
-[中文说明](README_CN.md) | [API Docs (Global)](https://docs.pixgt.com) | [API 文档（国内流光AI）](https://docs.pixgt.cn)
+<p align="center">
+  <strong>Give any AI coding agent studio-grade e-commerce product photography, showcase videos, and batch SKU visual pipelines.</strong>
+</p>
 
-Official **Agent Skill** and **zero-dependency Python 3 CLI** for the [PixGT](https://docs.pixgt.com) / [流光AI](https://docs.pixgt.cn) Enterprise Open API v1.
+<p align="center">
+  <a href="https://www.pixgt.com"><img src="docs/assets/hero-banner-en.webp" width="100%" alt="PixGT Skills — One-Click E-Commerce Product Suites, Commercial Photography, Apparel Lookbooks & AI Showcase Videos via Agent Skill and Zero-Dependency Python CLI"></a>
+</p>
 
-Generate e-commerce product image suites (main hero, selling points, lifestyle scenes, detail close-ups, spec charts, white background, feature breakdowns, comparisons), free-form commercial images, and product showcase videos directly from AI coding agents (**Claude Code, OpenAI Codex, Cursor, OpenClaw, Antigravity**) or your terminal.
+<p align="center">
+  <a href="https://github.com/pixgt-ai/pixgt-skills"><img src="https://img.shields.io/github/stars/pixgt-ai/pixgt-skills?style=flat-square&logo=github&color=2563EB" alt="GitHub Stars"></a>
+  <a href="https://github.com/pixgt-ai/pixgt-skills/actions"><img src="https://img.shields.io/github/actions/workflow/status/pixgt-ai/pixgt-skills/ci.yml?style=flat-square&label=CI&color=0EA5E9" alt="CI Status"></a>
+  <img src="https://img.shields.io/badge/Python-3.8%2B%20Zero--Dep-1D4ED8?style=flat-square&logo=python&logoColor=white" alt="Python 3.8+ Zero Dependencies">
+  <img src="https://img.shields.io/badge/Open%20API-v1-2563EB?style=flat-square" alt="Open API v1">
+  <img src="https://img.shields.io/badge/Marketplaces-14-0284C7?style=flat-square" alt="14 Marketplaces">
+  <img src="https://img.shields.io/badge/Languages-18-0EA5E9?style=flat-square" alt="18 Languages">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0F172A?style=flat-square" alt="MIT License"></a>
+</p>
 
-## Features
+<p align="center">
+  <a href="https://www.pixgt.com"><img src="https://img.shields.io/badge/Global%20Site-www.pixgt.com-1D4ED8?style=for-the-badge" alt="PixGT Global"></a>
+  <a href="https://www.pixgt.cn"><img src="https://img.shields.io/badge/China%20Site-流光AI%20pixgt.cn-2563EB?style=for-the-badge" alt="流光AI China"></a>
+  <a href="https://docs.pixgt.com"><img src="https://img.shields.io/badge/API%20Docs-docs.pixgt.com-0EA5E9?style=for-the-badge" alt="Global API Docs"></a>
+  <a href="https://docs.pixgt.cn"><img src="https://img.shields.io/badge/国内文档-docs.pixgt.cn-0284C7?style=for-the-badge" alt="China API Docs"></a>
+</p>
 
-- **Standard Agent Skill (`skills/pixgt/SKILL.md`)**: Ready for one-command installation via `npx skills add`.
-- **Zero third-party dependencies**: `skills/pixgt/scripts/pixgt.py` uses only the Python 3.8+ standard library (`pip install` not required).
-- **Full Open API v1 coverage**: `suite`, `image`, `video`, `upload`, `estimate`, `task`, `tasks`, `retry-failed`, `batch`, `models`, `options`, `balance`, `account`, and offline `webhook-verify`.
-- **Production-ready safety & reliability**:
-  - Reads `PIXGT_API_KEY` strictly from environment variables (never CLI flags) and auto-redacts secrets from errors.
-  - Automatic `Idempotency-Key` on task creation; timeouts, 5xx and "still being processed" responses are retried with the same key, so a task is never created twice.
-  - Exit code `4` (with `task_id` / `idempotency_key` in the error) whenever a task may exist but its result is not known yet, so agents recover instead of resubmitting.
-  - Free `--estimate-only` dry runs before spending enterprise points.
-  - Automatic local image upload (`POST /assets`) with SHA-256 deduplication.
-  - Automatic signed URL refresh on HTTP `403` expiry (~24h TTL).
-  - `retry-failed` recovers only retryable failed modules on `partially_succeeded` suites.
-  - Resumable CSV/JSON `batch` runner with bounded concurrency: task ids are saved as soon as tasks are created, and resume polls existing tasks instead of resubmitting them.
+<p align="center">
+  <a href="#demos">Video Demos</a> ·
+  <a href="#showcase">Showcase Gallery</a> ·
+  <a href="#agents">Supported Agents</a> ·
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#cli-reference">CLI &amp; Safety</a> ·
+  <a href="#ecosystem">Full Ecosystem</a>
+</p>
 
-## Installation
+<div align="center">
 
-### Option 1: Install as an Agent Skill (Recommended)
+**English** · [简体中文](README_CN.md)
+
+</div>
+
+---
+
+## Why PixGT Skills?
+
+**PixGT Skills (`pixgt-skills`)** is the official **Agent Skill** and **zero-dependency Python 3 CLI** for the [PixGT](https://www.pixgt.com) / [流光AI](https://www.pixgt.cn) Enterprise Open API v1.
+
+Turn raw product photos into marketplace-ready image suites, editorial commercial scenes, and vertical showcase videos — directly inside your AI coding agent or CI/batch pipeline:
+
+- **One Photo → Full Listing Suite (`pixgt suite`)**: Generate up to **8 structured e-commerce modules** (`main_image`, `selling_points`, `scene`, `detail`, `spec`, `white_background`, `features`, `comparison`) across **14 marketplaces** and **18 languages** in a single concurrent task.
+- **Commercial Photography & Reference Editing (`pixgt image`)**: Place products into custom editorial scenes, adjust lighting, or generate styled ad creatives from 0–10 reference images at exact pixel dimensions (`WxH`) or `1K / 2K / 4K`.
+- **AI Product & Fashion Showcase Videos (`pixgt video`)**: Transform product or lookbook images into ready-to-post `9:16` / `16:9` / `1:1` showcase videos (`image_to_video`, `first_last_frame`, `reference`) for TikTok, Amazon Hero Video, Reels, and DTC storefronts.
+- **Production-Grade Safety Built In**: Pure Python 3.8+ standard library (zero `pip install`), strict env-only `PIXGT_API_KEY`, free `--estimate-only` dry runs, SHA-256 upload deduplication, automatic `Idempotency-Key` anti-double-charge protection, partial-failure `retry-failed`, and resumable CSV/JSON `batch` processing.
+
+<a id="agents"></a>
+
+### Works Seamlessly With Your AI Agents
+
+Install once via `npx skills add pixgt-ai/pixgt-skills` — your agent automatically discovers `skills/pixgt/SKILL.md`, checks live platform presets, estimates costs for free before spending credits, and downloads finished visuals locally:
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Claude%20Code-Supported-1E293B?style=for-the-badge" alt="Claude Code">
+  <img src="https://img.shields.io/badge/OpenAI%20Codex-Supported-1E293B?style=for-the-badge" alt="OpenAI Codex">
+  <img src="https://img.shields.io/badge/Cursor-Supported-1E293B?style=for-the-badge" alt="Cursor">
+  <img src="https://img.shields.io/badge/OpenClaw-Supported-1E293B?style=for-the-badge" alt="OpenClaw">
+  <img src="https://img.shields.io/badge/Antigravity-Supported-1E293B?style=for-the-badge" alt="Antigravity">
+  <img src="https://img.shields.io/badge/Terminal%20%2F%20CI-Zero--Dep%20CLI-2563EB?style=for-the-badge" alt="Terminal & CI">
+</p>
+
+---
+
+<a id="demos"></a>
+
+## Watch PixGT in Action
+
+<table width="100%">
+<tr>
+<td width="50%" valign="top">
+<a href="https://www.pixgt.com/solutions/ai-apparel-suite/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/demo-promo-en.webp">
+    <img src="docs/assets/demo-promo-en.gif" width="100%" alt="PixGT Apparel Set 48-second Official Film Preview">
+  </picture>
+</a>
+<br>
+<strong>Official Demo Film · 1 Flat-Lay → Full Lookbook, 18-Lang Size Charts &amp; Video</strong><br>
+See how PixGT turns a single flat-lay photo into same-model studio shots, street editorials, mirror selfies, colorways, 4-grid details, visual size charts, and motion clips.<br>
+<a href="https://www.pixgt.com/solutions/ai-apparel-suite/">▶ Watch full 48s film (with sound) →</a> · <a href="https://static.pixgt.cn/pixgt/media/apparel_suite_promo_wide_en_v2.mp4">Direct HD MP4</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://www.pixgt.com/#video-gen">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/demo-video-reel.webp">
+    <img src="docs/assets/demo-video-reel.gif" width="100%" alt="PixGT AI Generated Commercial Product and Fashion Videos">
+  </picture>
+</a>
+<br>
+<strong>Live AI Showcase Videos · Generated via <code>pixgt video</code> &amp; PixGT Studio</strong><br>
+Real unretouched outputs across footwear, skincare, and fashion — smooth orbital camera moves, realistic lighting, and natural fabric motion ready for TikTok, Reels &amp; Amazon.<br>
+<a href="https://www.pixgt.com/#video-gen">Explore Video Generation →</a> · <a href="https://www.pixgt.com/">Watch 2:49 Platform Walkthrough →</a>
+</td>
+</tr>
+</table>
+
+---
+
+<a id="showcase"></a>
+
+## Showcase Gallery — Everything You Can Generate
+
+### 1. One-Click E-Commerce Product Suites (`pixgt suite`) & Commercial Scenes (`pixgt image`)
+
+Every visual below is generated directly from a single raw product photo — ready for **Amazon, Shopify, TikTok Shop, Temu, Shopee, Lazada, AliExpress, SHEIN, eBay, Etsy, Taobao, JD, Pinduoduo, and Douyin**.
+
+<table width="100%">
+<tr>
+<td width="50%" valign="top">
+<img src="docs/assets/showcase-suite-beauty-en.webp" width="100%" alt="PixGT Product Suite Skincare Example"><br>
+<strong>Skincare &amp; Cosmetics · Full Listing Suite</strong><br>
+1 white-background bottle → sunlit bathroom lifestyle, realistic model in-hand shot, macro pump detail, and editorial flat-lay in one concurrent task.
+</td>
+<td width="50%" valign="top">
+<img src="docs/assets/showcase-suite-3c-en.webp" width="100%" alt="PixGT Product Suite 3C Earbuds Example"><br>
+<strong>Consumer Electronics (3C) · Multi-Angle Suite</strong><br>
+1 earbuds photo → workspace lifestyle, natural on-model wear, craftsmanship close-up, and high-contrast creative hero — sized to marketplace presets automatically.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/assets/showcase-suite-footwear-en.webp" width="100%" alt="PixGT Product Suite Footwear Example"><br>
+<strong>Footwear &amp; Streetwear · Listing &amp; Ad Kit</strong><br>
+1 shoe packshot → natural on-foot wear, urban street lifestyle, knit-mesh detail close-up, and campaign hero visual ready for paid social and detail pages.
+</td>
+<td width="50%" valign="top">
+<img src="docs/assets/showcase-commercial-en.webp" width="100%" alt="PixGT Free-Form Commercial Photography Example"><br>
+<strong>Free-Form Commercial Editing (<code>pixgt image</code>)</strong><br>
+Pass 1–10 reference images + natural language to place candles on sunlit marble or style handbags on street-editorial models at exact custom pixel dimensions (<code>WxH</code>).
+</td>
+</tr>
+</table>
+
+<details>
+<summary><strong>See the exact Agent prompts &amp; CLI commands behind these examples</strong></summary>
+
+**Just tell your AI agent (Claude Code / Codex / Cursor / Antigravity):**
+> *"Use PixGT to estimate and generate a 4-image Amazon English listing suite (`main_image`, `selling_points`, `scene`, `spec`) for `./earbuds.jpg` (dimensions 6.1×4.5×2.4 cm), then animate the scene image into a 5-second 9:16 vertical TikTok video."*
+
+**Or run the zero-dependency CLI directly:**
+```bash
+# 1. Free cost estimate (0 points charged)
+python3 skills/pixgt/scripts/pixgt.py suite \
+  -i ./earbuds.jpg \
+  -m main_image,selling_points,scene,spec \
+  -d "Active noise-cancelling wireless earbuds, 40h battery, USB-C fast charge" \
+  --platform amazon --language en --preset amz_main \
+  --spec-size 6.1x4.5x2.4:cm \
+  --estimate-only
+
+# 2. Generate, poll, and download all 4 listing images locally
+python3 skills/pixgt/scripts/pixgt.py suite \
+  -i ./earbuds.jpg \
+  -m main_image,selling_points,scene,spec \
+  -d "Active noise-cancelling wireless earbuds, 40h battery, USB-C fast charge" \
+  --platform amazon --language en --preset amz_main \
+  --spec-size 6.1x4.5x2.4:cm \
+  --ref SKU-EARBUDS-01 -o ./outputs/SKU-EARBUDS-01
+
+# 3. Turn the generated scene shot into a vertical product video
+python3 skills/pixgt/scripts/pixgt.py video \
+  -p "Smooth orbital camera movement around wireless earbuds on minimalist oak desk, warm daylight" \
+  --model seedance2.0-fast --mode image_to_video \
+  -i ./outputs/SKU-EARBUDS-01/SKU-EARBUDS-01_2_scene.png \
+  --duration 5 --aspect-ratio 9:16 --resolution 720p \
+  -o ./outputs/SKU-EARBUDS-01
+```
+</details>
+
+---
+
+<a id="ecosystem"></a>
+
+### 2. Full PixGT Visual Ecosystem — Apparel Set (`NEW`) & 20+ Online Tools
+
+Beyond the Open API v1 CLI (`suite`, `image`, `video`, `batch`), the full [PixGT](https://www.pixgt.com) / [流光AI](https://www.pixgt.cn) visual engine gives commerce teams specialized fashion pipelines and instant upload-and-go tools:
+
+<table width="100%">
+<tr>
+<td width="50%" valign="top">
+<a href="https://www.pixgt.com/solutions/ai-apparel-suite/">
+  <img src="docs/assets/showcase-apparel-set-en.webp" width="100%" alt="PixGT Apparel Set Showcase">
+</a>
+<br>
+<strong>NEW Flagship · Apparel Set (<code>服装套图</code>)</strong><br>
+Upload <strong>1 flat-lay garment photo</strong> → lock one consistent AI model for studio hero shots, outdoor editorials, viral mirror selfies, multi-colorways, 4-grid fabric details, <strong>18-language visual size guides</strong>, and matching short videos.<br>
+<em>Live now on <a href="https://app.pixgt.com/desktop/apparelSuite">app.pixgt.com</a> / <a href="https://app.pixgt.cn/desktop/apparelSuite">app.pixgt.cn</a> (Open API endpoint on roadmap).</em>
+</td>
+<td width="50%" valign="top">
+<a href="https://www.pixgt.com/tools/">
+  <img src="docs/assets/showcase-tools-en.webp" width="100%" alt="PixGT 20+ E-Commerce AI Tools">
+</a>
+<br>
+<strong>20+ Upload-and-Go E-Commerce AI Tools</strong><br>
+Instant single-purpose tools with zero prompting: <strong>Virtual Try-On</strong>, <strong>Global Model Localization</strong>, <strong>Jewelry &amp; Accessory Try-On</strong>, <strong>Shoes On Feet</strong>, <strong>SKU Color Changer</strong>, <strong>Watermark &amp; Object Remover</strong>, <strong>18-Language Image Translator</strong>, <strong>4× Upscaler</strong>, and <strong>Main Image Compliance</strong>.<br>
+<a href="https://www.pixgt.com/tools/">Explore all 20+ tools →</a>
+</td>
+</tr>
+</table>
+
+---
+
+<a id="architecture"></a>
+
+## How It Works
+
+```mermaid
+flowchart LR
+    A["AI Agent / Terminal<br/>Claude Code · Codex · Cursor · Antigravity"] -->|"Natural prompt or CLI"| B["skills/pixgt/scripts/pixgt.py<br/>Zero-Dep Python 3.8+"]
+    C["CSV / JSON SKU Catalog"] -->|"pixgt batch --concurrency 3"| B
+
+    subgraph Safety["Built-In Production Guardrails"]
+      B --> D["1. Auto Region Route<br/>pixgt_gl_ → api.pixgt.com<br/>pixgt_cn_ → api.pixgt.cn"]
+      D --> E["2. SHA-256 Upload Dedup<br/>& Free --estimate-only"]
+      E --> F["3. Idempotency-Key Guard<br/>Never Double-Charges"]
+    end
+
+    F -->|"HTTPS Open API v1"| G["PixGT / 流光AI Engine<br/>suite · image · video"]
+    G -->|"Auto-Refresh 24h Signed URLs"| H["Local Output Folder<br/>Listings · Videos · batch_report.json"]
+    G -.->|"Optional Webhook"| I["Offline HMAC Verify<br/>pixgt webhook-verify"]
+```
+
+---
+
+<a id="quick-start"></a>
+
+## Quick Start
+
+### 1. Install in One Command
+
+#### Option A: Install as an AI Agent Skill (Recommended)
 
 ```bash
 npx skills add pixgt-ai/pixgt-skills
 ```
 
-### Option 2: Clone and Use the CLI Directly
+#### Option B: Clone and Run the Zero-Dependency CLI Directly
 
 ```bash
 git clone https://github.com/pixgt-ai/pixgt-skills.git
@@ -37,11 +257,9 @@ cd pixgt-skills
 python3 skills/pixgt/scripts/pixgt.py --help
 ```
 
-## Quick Start
+### 2. Export Your Enterprise API Key
 
-### 1. Export Your Enterprise API Key
-
-Issue an Enterprise API Key in the Enterprise Console → **Developer / API**. The CLI automatically detects the region from the key prefix — no extra region setting needed:
+Issue an Enterprise API Key in the Enterprise Console → **Developer / API**. The CLI automatically detects your region from the key prefix — no extra region flag or Base URL needed:
 
 ```bash
 # Global edition (PixGT: auto-routes to https://api.pixgt.com/open/v1)
@@ -51,9 +269,9 @@ export PIXGT_API_KEY="pixgt_gl_..."
 # export PIXGT_API_KEY="pixgt_cn_..."
 ```
 
-> **Note**: `pixgt_gl_` (`api.pixgt.com`) and `pixgt_cn_` (`api.pixgt.cn`) are independent systems; keys do not cross regions.
+> **Note**: `pixgt_gl_` (`api.pixgt.com`) and `pixgt_cn_` (`api.pixgt.cn`) are independent systems; keys, assets, and point balances do not cross regions.
 
-### 2. Verify Connection, Balance & Live Models
+### 3. Verify Account, Models & Platform Presets
 
 ```bash
 python3 skills/pixgt/scripts/pixgt.py balance
@@ -61,105 +279,77 @@ python3 skills/pixgt/scripts/pixgt.py models
 python3 skills/pixgt/scripts/pixgt.py options --platform amazon
 ```
 
-### 3. Generate a 4-Image E-Commerce Product Suite
+### 4. Generate Your First Suite, Commercial Shot, Video, or Batch
 
 ```bash
-# Free cost estimate first (0 points charged)
-python3 skills/pixgt/scripts/pixgt.py suite \
-  -i ./product.jpg \
-  -m main_image,selling_points,scene,spec \
-  -d "Active noise-cancelling wireless earbuds, 40h battery, USB-C fast charge" \
-  --platform amazon \
-  --language en \
-  --preset amz_main \
-  --spec-size 6.1x4.5x2.4:cm \
-  --estimate-only
-
-# Generate, poll until complete, and download outputs locally
-python3 skills/pixgt/scripts/pixgt.py suite \
-  -i ./product.jpg \
-  -m main_image,selling_points,scene,spec \
-  -d "Active noise-cancelling wireless earbuds, 40h battery, USB-C fast charge" \
-  --platform amazon \
-  --language en \
-  --preset amz_main \
-  --spec-size 6.1x4.5x2.4:cm \
-  --ref SKU-EARBUDS-01 \
-  -o ./outputs/SKU-EARBUDS-01
-```
-
-### 4. Generate a Free-Form Commercial Image
-
-```bash
+# Free-form commercial image with custom dimensions
 python3 skills/pixgt/scripts/pixgt.py image \
   -p "Glass perfume bottle on white Carrara marble, warm morning sunlight, soft shadows" \
-  -i ./perfume.jpg \
-  -n 2 \
-  --size 1200x1600 \
-  -o ./outputs/perfume
-```
+  -i ./perfume.jpg -n 2 --size 1200x1600 -o ./outputs/perfume
 
-### 5. Retry Only the Failed Modules
-
-If a suite ends `partially_succeeded` (exit code `3`), succeeded images are already downloaded and failed modules are refunded. Retry only the failed modules (this costs points):
-
-```bash
+# Recover only failed modules if a suite ends partially_succeeded (exit code 3)
 python3 skills/pixgt/scripts/pixgt.py retry-failed task_01JDQ8Z3K7M2V9X4R6T1B5N8C0 \
   -o ./outputs/SKU-EARBUDS-01
-```
 
-### 6. Generate a Product Showcase Video
-
-```bash
-python3 skills/pixgt/scripts/pixgt.py video \
-  -p "Smooth orbital camera movement around wireless earbuds on minimalist wooden desk" \
-  --model seedance2.0-fast \
-  --mode image_to_video \
-  -i ./outputs/SKU-EARBUDS-01/SKU-EARBUDS-01_0_main_image.png \
-  --duration 5 \
-  --aspect-ratio 9:16 \
-  --resolution 720p \
-  -o ./outputs/video
-```
-
-### 7. Batch Process SKUs from CSV / JSON
-
-```bash
-# Estimate total batch points first
+# Batch process hundreds of SKUs from CSV/JSON with bounded concurrency & safe resume
 python3 skills/pixgt/scripts/pixgt.py batch ./skus.csv --estimate-only
-
-# Execute with bounded concurrency; the report is updated as each task is created
-python3 skills/pixgt/scripts/pixgt.py batch ./skus.csv \
-  --concurrency 3 \
-  -o ./outputs/batch \
-  --report ./outputs/batch_report.json
-
-# Continue after an interruption, timeout or failure (existing tasks are polled, not resubmitted)
-python3 skills/pixgt/scripts/pixgt.py batch ./skus.csv \
-  -o ./outputs/batch \
-  --resume ./outputs/batch_report.json
+python3 skills/pixgt/scripts/pixgt.py batch ./skus.csv --concurrency 3 -o ./outputs/batch --report ./outputs/batch_report.json
+python3 skills/pixgt/scripts/pixgt.py batch ./skus.csv -o ./outputs/batch --resume ./outputs/batch_report.json
 ```
 
-Pass `--json` on any command for machine-readable JSON output on `stdout` (progress logs are written to `stderr`).
+Pass `--json` on any command for clean machine-readable JSON on `stdout` (progress logs go to `stderr`).
+
+---
+
+<a id="cli-reference"></a>
+
+## CLI Command Reference & Production Safety
+
+### Complete Open API v1 Subcommands
+
+| Command | Purpose | Key Capabilities |
+| :--- | :--- | :--- |
+| `suite` | E-commerce product image suite | 8 modules (`main_image`, `selling_points`, `scene`, `detail`, `spec`, `white_background`, `features`, `comparison`), 14 platforms, 18 languages, festival themes |
+| `image` | Free-form commercial image / edit | 0–10 reference images, 1–4 outputs, exact `WxH` or `1k / 2k / 4k` |
+| `video` | AI product & fashion showcase video | `image_to_video`, `first_last_frame`, `reference` (0–9 images), 9:16 / 16:9 / 1:1 |
+| `batch` | Multi-SKU CSV / JSON runner | Bounded concurrency, SHA-256 upload dedup, incremental report, `--resume` & `--retry-partial` |
+| `retry-failed` | Partial-failure module recovery | Re-runs **only** retryable failed modules on `partially_succeeded` suites (no re-paying for succeeded images) |
+| `estimate` | Free pre-flight cost dry-run | Identical to adding `--estimate-only` on any generation command (0 points charged) |
+| `upload` | Upload local image asset | PNG/JPEG/WebP ≤ 20 MB → `asset_id` (30-day retention) |
+| `task` / `tasks` | Poll, inspect & download outputs | Auto-refreshes expired 24h signed URLs on HTTP `403`; filter history by `--ref` |
+| `models` / `options` | Live capability discovery | Query active video models, platform size presets, and seasonal campaign themes |
+| `balance` / `account` | Quota & concurrency inspection | Check shared enterprise balance, scopes, and `limits.concurrent_tasks` |
+| `webhook-verify` | Offline webhook signature check | Verifies `PixGT-Signature` HMAC header locally via `PIXGT_WEBHOOK_SECRET` |
+
+### Production Safety Guarantees
+
+- **Strict Env-Only Secrets**: `PIXGT_API_KEY` is read exclusively from environment variables (never CLI flags) and automatically redacted from all error output.
+- **Anti-Double-Charge Idempotency**: Every task creation sends an `Idempotency-Key`; network timeouts, `5xx`, and `409 idempotency_in_progress` responses automatically retry with the exact same key.
+- **Deterministic Exit Codes**:
+  - `0` Success · `1` Rejected / failed · `2` Local CLI validation error · `3` `partially_succeeded` (use `retry-failed`) · `4` Outcome uncertain (prints `task_id` / `idempotency_key` so agents recover instead of resubmitting) · `130` Interrupted before submission.
+
+---
 
 ## Repository Structure
 
 ```text
 pixgt-skills/
-├── README.md
-├── README_CN.md
-├── LICENSE
-├── SECURITY.md
+├── README.md                            # English overview & showcase
+├── README_CN.md                         # 简体中文说明与效果展示
+├── LICENSE                              # MIT License
+├── SECURITY.md                          # Security policy & key hygiene
+├── docs/
+│   └── assets/                          # Brand lockups, hero banners, showcase cards & demo GIFs
 ├── skills/
 │   └── pixgt/
-│       ├── SKILL.md                     # Agent Skill instructions
+│       ├── SKILL.md                     # Agent Skill instructions (lean & token-efficient)
 │       ├── scripts/
-│       │   └── pixgt.py                 # Zero-dependency Python 3 CLI
+│       │   └── pixgt.py                 # Zero-dependency Python 3.8+ CLI
 │       └── references/
-│           ├── api-reference.md         # Protocol, enums, limits & error codes
-│           └── workflows.md             # E-commerce & batch recipes
+│           ├── api-reference.md         # Full enums, size rules, limits & error codes
+│           └── workflows.md             # Multi-step pipelines, CSV/JSON schemas & recovery recipes
 ├── scripts/
-│   └── security_check.py                # Pre-publish secret & hygiene scanner
+│   └── security_check.py                # Pre-publish secret, endpoint & hygiene scanner
 └── tests/
     └── test_pixgt_cli.py                # Offline end-to-end mock test suite
 ```
@@ -170,6 +360,13 @@ pixgt-skills/
 python3 scripts/security_check.py
 python3 -m unittest discover -s tests -v
 ```
+
+## Links & Support
+
+- **Global Platform (PixGT)**: [www.pixgt.com](https://www.pixgt.com) · [Web App](https://app.pixgt.com) · [Open API Docs](https://docs.pixgt.com)
+- **Mainland China (流光AI)**: [www.pixgt.cn](https://www.pixgt.cn) · [网页应用](https://app.pixgt.cn) · [国内 API 文档](https://docs.pixgt.cn)
+- **Apparel Set Playbook**: [AI Apparel Set Solution](https://www.pixgt.com/solutions/ai-apparel-suite/) · [AI 服装套图专题页](https://www.pixgt.cn/solutions/ai-apparel-suite/)
+- **Contact**: support@pixgt.com
 
 ## License
 

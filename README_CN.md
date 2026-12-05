@@ -1,35 +1,257 @@
-# PixGT / 流光AI 官方 Agent Skills (`pixgt-skills`)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-zh-dark.png">
+    <img src="docs/assets/logo-zh-light.png" width="380" alt="流光AI · PixGT Skills 电商视觉开放技能库">
+  </picture>
+</p>
 
-[English README](README.md) | [国内 API 文档（流光AI）](https://docs.pixgt.cn) | [国际 API 文档（PixGT）](https://docs.pixgt.com)
+<p align="center">
+  <strong>让任意 AI 编程 Agent 一键直出商业级电商商品套图、带货短视频与多 SKU 批量视觉流水线。</strong>
+</p>
 
-[流光AI](https://docs.pixgt.cn) / [PixGT](https://docs.pixgt.com) 企业开放平台 Open API v1 官方 **Agent Skill** 与 **零依赖 Python 3 CLI**。
+<p align="center">
+  <a href="https://www.pixgt.cn"><img src="docs/assets/hero-banner-zh.webp" width="100%" alt="流光AI PixGT Skills — AI Agent 一键直出全套电商商拍图、服装套图与带货视频"></a>
+</p>
 
-安装后，可直接在 **Claude Code、OpenAI Codex、Cursor、OpenClaw、Antigravity** 等 AI Agent 或本地终端中，一键生成电商商品套图（主图、卖点图、场景图、细节图、规格参数图、白底图、功能图、对比图）、自由商拍生图、商品展示视频以及 CSV/JSON 多 SKU 批量出图。
+<p align="center">
+  <a href="https://github.com/pixgt-ai/pixgt-skills"><img src="https://img.shields.io/github/stars/pixgt-ai/pixgt-skills?style=flat-square&logo=github&color=2563EB" alt="GitHub Stars"></a>
+  <a href="https://github.com/pixgt-ai/pixgt-skills/actions"><img src="https://img.shields.io/github/actions/workflow/status/pixgt-ai/pixgt-skills/ci.yml?style=flat-square&label=CI&color=0EA5E9" alt="CI Status"></a>
+  <img src="https://img.shields.io/badge/Python-3.8%2B%20零依赖-1D4ED8?style=flat-square&logo=python&logoColor=white" alt="Python 3.8+ 零依赖">
+  <img src="https://img.shields.io/badge/Open%20API-v1-2563EB?style=flat-square" alt="Open API v1">
+  <img src="https://img.shields.io/badge/内置平台-14%20大电商平台-0284C7?style=flat-square" alt="14 大电商平台">
+  <img src="https://img.shields.io/badge/图片语言-18%20国语言-0EA5E9?style=flat-square" alt="18 国语言">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0F172A?style=flat-square" alt="MIT 协议"></a>
+</p>
 
-## 核心特性
+<p align="center">
+  <a href="https://www.pixgt.cn"><img src="https://img.shields.io/badge/国内官网-流光AI%20pixgt.cn-2563EB?style=for-the-badge" alt="流光AI 国内官网"></a>
+  <a href="https://docs.pixgt.cn"><img src="https://img.shields.io/badge/国内%20API%20文档-docs.pixgt.cn-0284C7?style=for-the-badge" alt="国内 API 文档"></a>
+  <a href="https://www.pixgt.com"><img src="https://img.shields.io/badge/国际官网-PixGT%20pixgt.com-1D4ED8?style=for-the-badge" alt="PixGT 国际官网"></a>
+  <a href="https://docs.pixgt.com"><img src="https://img.shields.io/badge/国际%20API%20文档-docs.pixgt.com-0EA5E9?style=for-the-badge" alt="国际 API 文档"></a>
+</p>
 
-- **标准 Agent Skill（`skills/pixgt/SKILL.md`）**：支持 `npx skills add` 一键安装到主流 AI 编程与自动化 Agent。
-- **零第三方依赖**：`skills/pixgt/scripts/pixgt.py` 仅使用 Python 3.8+ 标准库，无需 `pip install`。
-- **完整覆盖 Open API v1**：支持 `suite`（商品套图）、`image`（自由生图）、`video`（生视频）、`upload`（素材上传）、`estimate`（价格预估）、`task` / `tasks`（进度查询与下载）、`retry-failed`（部分失败模块精准补跑）、`batch`（CSV/JSON 批量任务）、`models`、`options`、`balance`、`account` 及离线 `webhook-verify` 验签。
-- **生产级安全与容错**：
-  - API Key **仅从环境变量 `PIXGT_API_KEY` 读取**（不提供明文命令行参数），错误输出自动脱敏。
-  - 创建任务自动携带 `Idempotency-Key`；超时、5xx 和「仍在处理中」都用同一个键重试，同一任务不会被创建两次。
-  - 任务可能已创建但结果未知时返回退出码 `4`，错误里带 `task_id` / `idempotency_key`，Agent 按提示续查而不是重新提交。
-  - 所有生成命令支持 `--estimate-only` 免费预估点数，先确认成本再扣费。
-  - 本地图片自动上传换取 `asset_id`，批处理同图自动 SHA-256 去重。
-  - 结果链接过期返回 `403` 时自动重新拉取最新 24 小时签名地址。
-  - 套图遇到 `partially_succeeded` 时，可用 `retry-failed` 仅补跑可重试的失败模块。
-  - CSV/JSON 批量任务受控并发；任务一创建就写入报告，续跑时已存在的任务只查询下载、不重新提交。
+<p align="center">
+  <a href="#demos">视频演示</a> ·
+  <a href="#showcase">全功能效果展廊</a> ·
+  <a href="#agents">支持 Agent</a> ·
+  <a href="#quick-start">快速开始</a> ·
+  <a href="#architecture">工作原理</a> ·
+  <a href="#cli-reference">命令与安全</a> ·
+  <a href="#ecosystem">完整产品生态</a>
+</p>
 
-## 安装方式
+<div align="center">
 
-### 方式一：安装为 AI Agent Skill（推荐）
+[English](README.md) · **简体中文**
+
+</div>
+
+---
+
+## 为什么选择 PixGT / 流光AI Skills？
+
+**PixGT Skills (`pixgt-skills`)** 是 [流光AI](https://www.pixgt.cn) / [PixGT](https://www.pixgt.com) 企业开放平台 Open API v1 官方 **Agent Skill** 与 **零依赖 Python 3 CLI**。
+
+把一张基础商品图交给你的 AI Agent 或本地脚本，几分钟内即可自动完成商拍套图、商业场景替换、带货短视频与整批 SKU 视觉生产：
+
+- **一键商品套图（`pixgt suite`）**：1～6 张商品原图并发产出 **8 大电商模块**（主图、卖点图、场景图、细节图、规格参数图、白底图、功能图、对比图），内置 **14 个海内外平台尺寸预设**、**18 国图片文案语言**与大促节日氛围主题。
+- **自由商拍生图与参考图编辑（`pixgt image`）**：支持 0～10 张参考图控品，自由生成大理石台面、外拍街景、品牌活动海报等商业大片，支持自定义像素尺寸（`WxH`）或 `1K / 2K / 4K`。
+- **AI 商品与服装展示短视频（`pixgt video`）**：商品图或首尾帧一键生成 `9:16` / `16:9` / `1:1` 带货短视频（`image_to_video`、`first_last_frame`、`reference`），直发抖音、小红书、TikTok Shop 与亚马逊主图视频。
+- **生产级安全与防重复扣费**：纯 Python 3.8+ 标准库（免 `pip install`）、API Key 仅走环境变量自动脱敏、所有生成支持 `--estimate-only` 免费预估点数、本地同图 SHA-256 自动去重、全链路 `Idempotency-Key` 幂等防重、部分失败 `retry-failed` 精准补跑、CSV/JSON 批量断点续跑。
+
+<a id="agents"></a>
+
+### 开箱适配主流 AI Agent 与终端工作流
+
+只需运行一次 `npx skills add pixgt-ai/pixgt-skills`，Agent 即可自动读取 `skills/pixgt/SKILL.md`，动态查询实时模型与平台尺寸，先免费报价确认再自动出图下载：
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Claude%20Code-已适配-1E293B?style=for-the-badge" alt="Claude Code">
+  <img src="https://img.shields.io/badge/OpenAI%20Codex-已适配-1E293B?style=for-the-badge" alt="OpenAI Codex">
+  <img src="https://img.shields.io/badge/Cursor-已适配-1E293B?style=for-the-badge" alt="Cursor">
+  <img src="https://img.shields.io/badge/OpenClaw-已适配-1E293B?style=for-the-badge" alt="OpenClaw">
+  <img src="https://img.shields.io/badge/Antigravity-已适配-1E293B?style=for-the-badge" alt="Antigravity">
+  <img src="https://img.shields.io/badge/终端%20%2F%20CI-零依赖%20CLI-2563EB?style=for-the-badge" alt="终端与 CI">
+</p>
+
+---
+
+<a id="demos"></a>
+
+## 官方演示大片与实时视频效果
+
+<table width="100%">
+<tr>
+<td width="50%" valign="top">
+<a href="https://www.pixgt.cn/solutions/ai-apparel-suite/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/demo-promo-zh.webp">
+    <img src="docs/assets/demo-promo-zh.gif" width="100%" alt="流光AI 服装套图 42 秒官方宣传大片预览">
+  </picture>
+</a>
+<br>
+<strong>官方宣传大片 · 1 张衣服平铺图 → 整套商拍 + 18 国尺码卡 + 短视频</strong><br>
+全片均为流光AI真实生成素材：同一位模特棚拍全身、咖啡馆外拍、ins 镜前自拍、同款多色、四宫格细节与真实感带货短视频。<br>
+<a href="https://www.pixgt.cn/solutions/ai-apparel-suite/">▶ 观看 42 秒完整有声大片 →</a> · <a href="https://static.pixgt.cn/pixgt/media/apparel_suite_promo_wide_zh_v2.mp4">高清 MP4 直链</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://www.pixgt.cn/#video-gen">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/demo-video-reel.webp">
+    <img src="docs/assets/demo-video-reel.gif" width="100%" alt="流光AI 商品短视频与服装走秀视频真实生成效果">
+  </picture>
+</a>
+<br>
+<strong>AI 带货短视频实拍直出 · <code>pixgt video</code> &amp; 网页工作台</strong><br>
+鞋靴、护肤美妆、服装走秀三组真实生成短视频同框预览——自然运镜、材质光影与垂坠感媲美实拍，直接上架抖音、小红书与 TikTok。<br>
+<a href="https://www.pixgt.cn/#video-gen">体验视频生成 →</a> · <a href="https://www.pixgt.cn/">观看 2:49 全平台演示 →</a>
+</td>
+</tr>
+</table>
+
+---
+
+<a id="showcase"></a>
+
+## 全功能视觉效果展廊
+
+### 1. 一键商品套图（`pixgt suite`）与自由商拍生图（`pixgt image`）
+
+以下全部案例均由**单张白底商品图**一键直出，原生适配 **淘宝/天猫、京东、拼多多、抖音小店、亚马逊、Shopify、TikTok Shop、Temu、Shopee、Lazada、速卖通、SHEIN、eBay、Etsy** 14 大海内外电商平台。
+
+<table width="100%">
+<tr>
+<td width="50%" valign="top">
+<img src="docs/assets/showcase-suite-beauty-zh.webp" width="100%" alt="流光AI 商品套图 美妆护肤案例"><br>
+<strong>美妆护肤 · 一键出整套详情素材</strong><br>
+1 张白底瓶装图 → 晨光浴室场景图、真人自然手持图、泵头质感特写、精致平铺图，一次并发到位。
+</td>
+<td width="50%" valign="top">
+<img src="docs/assets/showcase-suite-3c-zh.webp" width="100%" alt="流光AI 商品套图 3C 数码耳机案例"><br>
+<strong>3C 数码 · 全视角主图与卖点套图</strong><br>
+1 张无线耳机图 → 办公桌面场景、真人佩戴特写、做工材质细节、光影创意主图，自动匹配平台尺寸与 18 国语言。
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/assets/showcase-suite-footwear-zh.webp" width="100%" alt="流光AI 商品套图 鞋服运动案例"><br>
+<strong>鞋靴运动 · 上脚实拍与营销大片</strong><br>
+1 张白底跑鞋图 → 真人上脚图、街头漫步场景、网面纹理细节、高点击创意主图，快速覆盖新品测款。
+</td>
+<td width="50%" valign="top">
+<img src="docs/assets/showcase-commercial-zh.webp" width="100%" alt="流光AI 自由商拍生图与参考图编辑案例"><br>
+<strong>自由商拍生图与参考图编辑（<code>pixgt image</code>）</strong><br>
+传入 1～10 张参考图与自然语言描述，精准保留商品本体，自由生成大理石清晨暖光、街头模特大片与精准像素海报（<code>WxH</code>）。
+</td>
+</tr>
+</table>
+
+<details>
+<summary><strong>点击展开：查看对应的 AI Agent 自然语言指令与 CLI 命令</strong></summary>
+
+**直接对你的 AI Agent（Claude Code / Codex / Cursor / Antigravity）说：**
+> *「帮我用流光AI把 `./earbuds.jpg` 先免费预估一下点数，然后生成一套淘宝中文 4 件套商品图（主图、卖点图、场景图、规格图，尺寸 6.1×4.5×2.4 cm），生成完再把场景图转成一条 5 秒 9:16 竖屏带货短视频。」*
+
+**或直接在终端运行零依赖 CLI：**
+```bash
+# 第一步：免费预估点数（0 扣点）
+python3 skills/pixgt/scripts/pixgt.py suite \
+  -i ./earbuds.jpg \
+  -m main_image,selling_points,scene,spec \
+  -d "主动降噪真无线蓝牙耳机，40小时续航，Type-C 快充，IPX5 防水" \
+  --platform taobao --language zh --preset tb_main \
+  --spec-size 6.1x4.5x2.4:cm \
+  --scene-hint "极简原木办公桌面，笔记本与咖啡杯旁，柔和自然窗光" \
+  --estimate-only
+
+# 第二步：自动上传原图 → 并发生成 → 轮询下载到本地
+python3 skills/pixgt/scripts/pixgt.py suite \
+  -i ./earbuds.jpg \
+  -m main_image,selling_points,scene,spec \
+  -d "主动降噪真无线蓝牙耳机，40小时续航，Type-C 快充，IPX5 防水" \
+  --platform taobao --language zh --preset tb_main \
+  --spec-size 6.1x4.5x2.4:cm \
+  --scene-hint "极简原木办公桌面，笔记本与咖啡杯旁，柔和自然窗光" \
+  --ref SKU-EARBUDS-01 -o ./outputs/SKU-EARBUDS-01
+
+# 第三步：把场景图直接生成 5 秒竖屏带货短视频
+python3 skills/pixgt/scripts/pixgt.py video \
+  -p "镜头缓慢环绕桌面上的白色无线耳机，柔和自然光扫过外壳，画面平稳" \
+  --model seedance2.0-fast --mode image_to_video \
+  -i ./outputs/SKU-EARBUDS-01/SKU-EARBUDS-01_2_scene.png \
+  --duration 5 --aspect-ratio 9:16 --resolution 720p \
+  -o ./outputs/SKU-EARBUDS-01
+```
+</details>
+
+---
+
+<a id="ecosystem"></a>
+
+### 2. 流光AI 完整视觉生态 — 服装套图（`上新`）与 20+ 上传即用工具
+
+除 Open API v1 与 CLI 能力外，[流光AI 网页端](https://app.pixgt.cn) 与 [官网工具箱](https://www.pixgt.cn/tools/) 还提供面向服装与全品类卖家的完整视觉工作台：
+
+<table width="100%">
+<tr>
+<td width="50%" valign="top">
+<a href="https://www.pixgt.cn/solutions/ai-apparel-suite/">
+  <img src="docs/assets/showcase-apparel-set-zh.webp" width="100%" alt="流光AI 服装套图实拍效果">
+</a>
+<br>
+<strong>上新旗舰 · 服装套图（<code>Apparel Set</code>）</strong><br>
+上传 <strong>1 张衣服平铺图</strong> → 锁定同一位 AI 模特，一次生成棚拍全身主图、咖啡馆外拍、ins 镜前自拍、同款多色变体、四宫格面料细节、<strong>18 国语言带图尺码规格卡</strong>，并同步直出带货短视频。<br>
+<em>网页端已上线：<a href="https://app.pixgt.cn/desktop/apparelSuite">app.pixgt.cn</a> / <a href="https://app.pixgt.com/desktop/apparelSuite">app.pixgt.com</a>（Open API 接口规划中）。</em>
+</td>
+<td width="50%" valign="top">
+<a href="https://www.pixgt.cn/tools/">
+  <img src="docs/assets/showcase-tools-zh.webp" width="100%" alt="流光AI 20+ 电商视觉在线工具矩阵">
+</a>
+<br>
+<strong>20+ 上传即用电商 AI 视觉工具</strong><br>
+无需写提示词，传图即出结果：<strong>AI 服装试穿</strong>、<strong>全球模特本地化</strong>、<strong>珠宝配饰试戴</strong>、<strong>鞋子上脚图</strong>、<strong>SKU 一键换色</strong>、<strong>无痕去水印 / 物体消除</strong>、<strong>18 国图片翻译</strong>、<strong>高清 4 倍放大</strong>与<strong>主图合规白底</strong>。<br>
+<a href="https://www.pixgt.cn/tools/">立即体验全部 20+ 在线工具 →</a>
+</td>
+</tr>
+</table>
+
+---
+
+<a id="architecture"></a>
+
+## 工作原理与安全防重架构
+
+```mermaid
+flowchart LR
+    A["AI Agent / 本地终端<br/>Claude Code · Codex · Cursor · Antigravity"] -->|"自然语言或命令行"| B["skills/pixgt/scripts/pixgt.py<br/>零依赖 Python 3.8+"]
+    C["CSV / JSON 多 SKU 清单"] -->|"pixgt batch --concurrency 3"| B
+
+    subgraph Safety["内置生产级安全与容错"]
+      B --> D["1. Key 前缀自动分流<br/>pixgt_cn_ → api.pixgt.cn<br/>pixgt_gl_ → api.pixgt.com"]
+      D --> E["2. SHA-256 上传去重<br/>& 免费 --estimate-only 报价"]
+      E --> F["3. Idempotency-Key 幂等锁<br/>网络抖动绝不重复扣费"]
+    end
+
+    F -->|"HTTPS Open API v1"| G["流光AI / PixGT 引擎<br/>suite · image · video"]
+    G -->|"403 链接过期自动续签"| H["本地成品目录<br/>商拍套图 · 视频 · batch_report.json"]
+    G -.->|"可选 Webhook 推送"| I["离线验签<br/>pixgt webhook-verify"]
+```
+
+---
+
+<a id="quick-start"></a>
+
+## 快速开始
+
+### 1. 一键安装
+
+#### 方式一：安装为 AI Agent Skill（推荐）
 
 ```bash
 npx skills add pixgt-ai/pixgt-skills
 ```
 
-### 方式二：克隆仓库直接使用 CLI
+#### 方式二：克隆仓库直接使用零依赖 CLI
 
 ```bash
 git clone https://github.com/pixgt-ai/pixgt-skills.git
@@ -37,11 +259,9 @@ cd pixgt-skills
 python3 skills/pixgt/scripts/pixgt.py --help
 ```
 
-## 快速开始
+### 2. 配置企业 API Key
 
-### 1. 配置企业 API Key
-
-在企业管理面板 →「**开发者 / API**」签发企业 API Key，写入环境变量即可。CLI 会根据 Key 前缀自动路由国内或海外区域，**无需再单独配置区域或 Base URL**：
+在企业管理面板 →「**开发者 / API**」签发企业 API Key 并写入环境变量。CLI 会根据 Key 前缀自动路由国内或海外集群，**无需单独设置区域或 Base URL**：
 
 ```bash
 # 国内版（流光AI：自动路由至 https://api.pixgt.cn/open/v1）
@@ -51,9 +271,9 @@ export PIXGT_API_KEY="pixgt_cn_..."
 # export PIXGT_API_KEY="pixgt_gl_..."
 ```
 
-> **提示**：国内版（`pixgt_cn_`）与国际版（`pixgt_gl_`）为独立系统，Key 与算力余额不互通。
+> **提示**：国内版（`pixgt_cn_`）与国际版（`pixgt_gl_`）为独立系统，Key、素材与算力点数互不通用。
 
-### 2. 检查余额、可用模型与平台尺寸预设
+### 3. 检查余额、可用模型与平台尺寸预设
 
 ```bash
 python3 skills/pixgt/scripts/pixgt.py balance
@@ -61,88 +281,79 @@ python3 skills/pixgt/scripts/pixgt.py models
 python3 skills/pixgt/scripts/pixgt.py options --platform taobao
 ```
 
-### 3. 一键生成淘宝 4 件套商品图
+### 4. 常用命令速查（自由生图 / 失败补跑 / CSV 批量续跑）
 
 ```bash
-# 第一步：免费预估点数（不创建任务、不扣点）
-python3 skills/pixgt/scripts/pixgt.py suite \
-  -i ./earbuds.jpg \
-  -m main_image,selling_points,scene,spec \
-  -d "主动降噪真无线蓝牙耳机，40小时续航，Type-C 快充，IPX5 防水" \
-  --platform taobao \
-  --language zh \
-  --preset tb_main \
-  --spec-size 6.1x4.5x2.4:cm \
-  --scene-hint "极简原木办公桌面，笔记本与咖啡杯旁，柔和自然窗光" \
-  --estimate-only
-
-# 第二步：自动上传原图 → 提交任务 → 轮询进度 → 下载成品到本地
-python3 skills/pixgt/scripts/pixgt.py suite \
-  -i ./earbuds.jpg \
-  -m main_image,selling_points,scene,spec \
-  -d "主动降噪真无线蓝牙耳机，40小时续航，Type-C 快充，IPX5 防水" \
-  --platform taobao \
-  --language zh \
-  --preset tb_main \
-  --spec-size 6.1x4.5x2.4:cm \
-  --scene-hint "极简原木办公桌面，笔记本与咖啡杯旁，柔和自然窗光" \
-  --ref SKU-EARBUDS-01 \
-  -o ./outputs/SKU-EARBUDS-01
-```
-
-### 4. 部分失败仅补跑失败模块
-
-如果套图任务返回状态 `partially_succeeded`（退出码 `3`），成功的图片已自动下载、失败模块已自动退点；只需补跑失败模块：
-
-```bash
-python3 skills/pixgt/scripts/pixgt.py retry-failed task_01JDQ8Z3K7M2V9X4R6T1B5N8C0 \
-  -o ./outputs/SKU-EARBUDS-01
-```
-
-### 5. 自由生图 / 参考图编辑
-
-```bash
+# 自由商拍生图 / 参考图编辑
 python3 skills/pixgt/scripts/pixgt.py image \
   -p "把这瓶玻璃香水放在白色卡拉拉大理石台面上，清晨暖光，柔和投影" \
-  -i ./perfume.jpg \
-  -n 2 \
-  --size 1200x1600 \
-  -o ./outputs/perfume
-```
+  -i ./perfume.jpg -n 2 --size 1200x1600 -o ./outputs/perfume
 
-### 6. 商品图转 5 秒展示视频
+# 部分失败精准补跑（仅重跑可重试的失败模块，不重复扣费）
+python3 skills/pixgt/scripts/pixgt.py retry-failed task_01JDQ8Z3K7M2V9X4R6T1B5N8C0 \
+  -o ./outputs/SKU-EARBUDS-01
 
-```bash
-python3 skills/pixgt/scripts/pixgt.py video \
-  -p "镜头缓慢环绕桌面上的白色无线耳机，柔和自然光扫过外壳，画面平稳" \
-  --model seedance2.0-fast \
-  --mode image_to_video \
-  -i ./outputs/SKU-EARBUDS-01/SKU-EARBUDS-01_0_main_image.png \
-  --duration 5 \
-  --aspect-ratio 9:16 \
-  --resolution 720p \
-  -o ./outputs/video
-```
-
-### 7. CSV / JSON 批量跑多 SKU
-
-```bash
-# 先免费汇总整批所需点数
+# CSV / JSON 批量多 SKU 生产（先免费估价 → 受控并发 → 断点安全续跑）
 python3 skills/pixgt/scripts/pixgt.py batch ./skus.csv --estimate-only
-
-# 受控并发批量执行，每个任务创建后立即写入报告
-python3 skills/pixgt/scripts/pixgt.py batch ./skus.csv \
-  --concurrency 3 \
-  -o ./outputs/batch \
-  --report ./outputs/batch_report.json
-
-# 中断、超时或失败后续跑（已创建的任务只查询下载，不会重新提交）
-python3 skills/pixgt/scripts/pixgt.py batch ./skus.csv \
-  -o ./outputs/batch \
-  --resume ./outputs/batch_report.json
+python3 skills/pixgt/scripts/pixgt.py batch ./skus.csv --concurrency 3 -o ./outputs/batch --report ./outputs/batch_report.json
+python3 skills/pixgt/scripts/pixgt.py batch ./skus.csv -o ./outputs/batch --resume ./outputs/batch_report.json
 ```
 
-所有子命令均可追加 `--json`，在 `stdout` 输出干净的 JSON（进度日志输出在 `stderr`），方便 AI Agent 或脚本解析。
+所有子命令均可追加 `--json`，在 `stdout` 输出干净的 JSON（进度日志输出至 `stderr`），方便 Agent 或 CI 流水线解析。
+
+---
+
+<a id="cli-reference"></a>
+
+## 全量 CLI 命令与安全机制
+
+### Open API v1 完整子命令一览
+
+| 子命令 | 用途 | 核心能力 |
+| :--- | :--- | :--- |
+| `suite` | 一键电商商品套图 | 8 大模块（主图/卖点/场景/细节/规格/白底/功能/对比）、14 平台、18 语言、大促氛围 |
+| `image` | 自由商拍生图 / 编辑 | 0～10 张参考图、单次 1～4 张、精准 `WxH` 像素或 `1k / 2k / 4k` |
+| `video` | AI 商品与服装视频 | `image_to_video` / `first_last_frame` / `reference`（0～9 图）、9:16 / 16:9 / 1:1 |
+| `batch` | 多 SKU 批量生产 | 受控并发、同图 SHA-256 去重、增量报告、`--resume` 断点续跑与 `--retry-partial` |
+| `retry-failed` | 部分失败模块补跑 | 对 `partially_succeeded` 套图**仅重跑失败模块**，不重复为已成功模块扣点 |
+| `estimate` | 免费价格预估 | 等同于任意生成命令加 `--estimate-only`（0 扣点） |
+| `upload` | 本地图片上传 | PNG/JPEG/WebP ≤ 20 MB → `asset_id`（保留 30 天） |
+| `task` / `tasks` | 查询状态与下载成品 | 签名链接过期返回 `403` 自动续签；支持按 `--ref` 检索历史任务 |
+| `models` / `options` | 动态能力发现 | 实时查询视频模型规格、各电商平台尺寸预设与节日主题 |
+| `balance` / `account` | 余额与并发配额查询 | 查看企业共享余额、Key 权限范围与最大并发任务数 |
+| `webhook-verify` | 离线 Webhook 验签 | 通过 `PIXGT_WEBHOOK_SECRET` 本地校验 `PixGT-Signature` |
+
+### 生产级安全契约
+
+- **密钥零落地**：API Key 严格仅从 `PIXGT_API_KEY` 读取（不提供命令行明文参数），错误日志自动脱敏。
+- **幂等防重扣**：创建任务自动附带 `Idempotency-Key`；网络超时、5xx 及「处理中」响应复用同一个键重试，绝不重复建单。
+- **明确退出码**：`0` 成功 · `1` 请求被拒/失败 · `2` 参数或本地校验错误 · `3` 部分成功（调用 `retry-failed`）· `4` 结果未知（输出 `task_id` / `idempotency_key`，Agent 续查而非重发）· `130` 提交前中断。
+
+---
+
+## 仓库结构
+
+```text
+pixgt-skills/
+├── README.md                            # 英文主页与效果展示
+├── README_CN.md                         # 简体中文主页与效果展示
+├── LICENSE                              # MIT 开源协议
+├── SECURITY.md                          # 安全规范与密钥管理
+├── docs/
+│   └── assets/                          # 品牌 Logo、首屏横幅、实拍效果展板与动态演示 GIF
+├── skills/
+│   └── pixgt/
+│       ├── SKILL.md                     # Agent Skill 标准定义（轻量高密度）
+│       ├── scripts/
+│       │   └── pixgt.py                 # 零依赖 Python 3.8+ CLI
+│       └── references/
+│           ├── api-reference.md         # 完整枚举、尺寸规范、限流与错误码
+│           └── workflows.md             # 电商工作流、CSV/JSON 批量格式与故障恢复
+├── scripts/
+│   └── security_check.py                # 发布前密钥、端点与合规自检脚本
+└── tests/
+    └── test_pixgt_cli.py                # 离线端到端 Mock 单元测试套件
+```
 
 ## 本地自检与测试
 
@@ -150,6 +361,13 @@ python3 skills/pixgt/scripts/pixgt.py batch ./skus.csv \
 python3 scripts/security_check.py
 python3 -m unittest discover -s tests -v
 ```
+
+## 相关链接与支持
+
+- **国内站（流光AI）**：[www.pixgt.cn](https://www.pixgt.cn) · [网页工作台](https://app.pixgt.cn) · [国内 API 文档](https://docs.pixgt.cn)
+- **国际站（PixGT）**：[www.pixgt.com](https://www.pixgt.com) · [Web App](https://app.pixgt.com) · [国际 API 文档](https://docs.pixgt.com)
+- **服装套图专题页**：[国内流光AI 服装套图](https://www.pixgt.cn/solutions/ai-apparel-suite/) · [Global Apparel Set](https://www.pixgt.com/solutions/ai-apparel-suite/)
+- **技术支持**：support@pixgt.com
 
 ## 开源协议
 
