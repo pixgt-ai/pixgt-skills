@@ -92,7 +92,7 @@ Install once via `npx skills add pixgt-ai/pixgt-skills` — your agent automatic
 <table width="100%">
 <tr>
 <td width="50%" valign="top">
-<a href="https://www.pixgt.com/solutions/ai-apparel-suite/">
+<a href="https://static.pixgt.cn/pixgt/media/apparel_suite_promo_wide_en_v2.mp4">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/demo-promo-en.webp">
     <img src="docs/assets/demo-promo-en.gif" width="100%" alt="PixGT Apparel Set 48-second Official Film Preview">
@@ -101,10 +101,10 @@ Install once via `npx skills add pixgt-ai/pixgt-skills` — your agent automatic
 <br>
 <strong>Official Demo Film · 1 Flat-Lay → Full Lookbook, 18-Lang Size Charts &amp; Video</strong><br>
 See how PixGT turns a single flat-lay photo into same-model studio shots, street editorials, mirror selfies, colorways, 4-grid details, visual size charts, and motion clips.<br>
-<a href="https://www.pixgt.com/solutions/ai-apparel-suite/">▶ Watch full 48s film (with sound) →</a> · <a href="https://static.pixgt.cn/pixgt/media/apparel_suite_promo_wide_en_v2.mp4">Direct HD MP4</a>
+<a href="https://static.pixgt.cn/pixgt/media/apparel_suite_promo_wide_en_v2.mp4">▶ Watch 48s Full HD Film (Direct MP4 with sound) →</a>
 </td>
 <td width="50%" valign="top">
-<a href="https://www.pixgt.com/#video-gen">
+<a href="https://www.pixgt.com/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/demo-video-reel.webp">
     <img src="docs/assets/demo-video-reel.gif" width="100%" alt="PixGT AI Generated Commercial Product and Fashion Videos">
@@ -113,7 +113,7 @@ See how PixGT turns a single flat-lay photo into same-model studio shots, street
 <br>
 <strong>Live AI Showcase Videos · Generated via <code>pixgt video</code> &amp; PixGT Studio</strong><br>
 Real unretouched outputs across footwear, skincare, and fashion — smooth orbital camera moves, realistic lighting, and natural fabric motion ready for TikTok, Reels &amp; Amazon.<br>
-<a href="https://www.pixgt.com/#video-gen">Explore Video Generation →</a> · <a href="https://www.pixgt.com/">Watch 2:49 Platform Walkthrough →</a>
+<a href="https://www.pixgt.com/">▶ Watch 2:49 Platform Walkthrough →</a>
 </td>
 </tr>
 </table>

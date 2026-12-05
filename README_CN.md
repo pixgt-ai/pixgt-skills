@@ -92,7 +92,7 @@
 <table width="100%">
 <tr>
 <td width="50%" valign="top">
-<a href="https://www.pixgt.cn/solutions/ai-apparel-suite/">
+<a href="https://static.pixgt.cn/pixgt/media/apparel_suite_promo_wide_zh_v2.mp4">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/demo-promo-zh.webp">
     <img src="docs/assets/demo-promo-zh.gif" width="100%" alt="流光AI 服装套图 42 秒官方宣传大片预览">
@@ -101,10 +101,10 @@
 <br>
 <strong>官方宣传大片 · 1 张衣服平铺图 → 整套商拍 + 18 国尺码卡 + 短视频</strong><br>
 全片均为流光AI真实生成素材：同一位模特棚拍全身、咖啡馆外拍、ins 镜前自拍、同款多色、四宫格细节与真实感带货短视频。<br>
-<a href="https://www.pixgt.cn/solutions/ai-apparel-suite/">▶ 观看 42 秒完整有声大片 →</a> · <a href="https://static.pixgt.cn/pixgt/media/apparel_suite_promo_wide_zh_v2.mp4">高清 MP4 直链</a>
+<a href="https://static.pixgt.cn/pixgt/media/apparel_suite_promo_wide_zh_v2.mp4">▶ 观看 42 秒完整高清大片（MP4 有声直链）→</a>
 </td>
 <td width="50%" valign="top">
-<a href="https://www.pixgt.cn/#video-gen">
+<a href="https://www.pixgt.cn/">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/demo-video-reel.webp">
     <img src="docs/assets/demo-video-reel.gif" width="100%" alt="流光AI 商品短视频与服装走秀视频真实生成效果">
@@ -113,7 +113,7 @@
 <br>
 <strong>AI 带货短视频实拍直出 · <code>pixgt video</code> &amp; 网页工作台</strong><br>
 鞋靴、护肤美妆、服装走秀三组真实生成短视频同框预览——自然运镜、材质光影与垂坠感媲美实拍，直接上架抖音、小红书与 TikTok。<br>
-<a href="https://www.pixgt.cn/#video-gen">体验视频生成 →</a> · <a href="https://www.pixgt.cn/">观看 2:49 全平台演示 →</a>
+<a href="https://www.pixgt.cn/">▶ 观看 2:49 全平台功能演示 →</a>
 </td>
 </tr>
 </table>
