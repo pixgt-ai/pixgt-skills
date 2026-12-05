@@ -104,7 +104,7 @@
 <a href="https://static.pixgt.cn/pixgt/media/apparel_suite_promo_wide_zh_v2.mp4">▶ 观看 42 秒完整高清大片（MP4 有声直链）→</a>
 </td>
 <td width="50%" valign="top">
-<a href="https://static.pixgt.cn/pixgt/media/pixgt_platform_demo_zh_20261010.mp4">
+<a href="https://static.pixgt.cn/pixgt/media/pixgt_platform_demo_zh_20261205.mp4">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/demo-video-reel.webp">
     <img src="docs/assets/demo-video-reel.gif" width="100%" alt="流光AI 商品短视频与服装走秀视频真实生成效果">
@@ -113,7 +113,7 @@
 <br>
 <strong>AI 带货短视频实拍直出 · <code>pixgt video</code> &amp; 网页工作台</strong><br>
 鞋靴、护肤美妆、服装走秀三组真实生成短视频同框预览——自然运镜、材质光影与垂坠感媲美实拍，直接上架抖音、小红书与 TikTok。<br>
-<a href="https://static.pixgt.cn/pixgt/media/pixgt_platform_demo_zh_20261010.mp4">▶ 观看 2:49 全平台功能演示（MP4 有声直链）→</a>
+<a href="https://static.pixgt.cn/pixgt/media/pixgt_platform_demo_zh_20261205.mp4">▶ 观看 2:49 全平台功能演示（MP4 有声直链）→</a>
 </td>
 </tr>
 </table>
