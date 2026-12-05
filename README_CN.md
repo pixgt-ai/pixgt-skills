@@ -1,16 +1,18 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-zh-dark.png">
-    <img src="docs/assets/logo-zh-light.png" width="380" alt="流光AI · PixGT Skills 电商视觉开放技能库">
-  </picture>
+  <a href="https://www.pixgt.cn/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-zh-dark.png">
+      <img src="docs/assets/logo-zh-light.png" width="380" alt="流光AI · PixGT Skills 电商视觉开放技能库">
+    </picture>
+  </a>
 </p>
 
 <p align="center">
-  <strong>让任意 AI 编程 Agent 一键直出商业级电商商品套图、带货短视频与多 SKU 批量视觉流水线。</strong>
+  <strong>让任意 AI 编程 Agent 一键直出商业级电商商品套图、带货短视频与多 SKU 批量视觉流水线 — 由 <a href="https://www.pixgt.cn/">流光AI</a> &amp; <a href="https://www.pixgt.com/">PixGT</a> 驱动。</strong>
 </p>
 
 <p align="center">
-  <a href="https://www.pixgt.cn"><img src="docs/assets/hero-banner-zh.webp" width="100%" alt="流光AI PixGT Skills — AI Agent 一键直出全套电商商拍图、服装套图与带货视频"></a>
+  <a href="https://www.pixgt.cn/"><img src="docs/assets/hero-banner-zh.webp" width="100%" alt="流光AI PixGT Skills — AI Agent 一键直出全套电商商拍图、服装套图与带货视频"></a>
 </p>
 
 <p align="center">
@@ -24,16 +26,16 @@
 </p>
 
 <p align="center">
-  <a href="https://www.pixgt.cn"><img src="https://img.shields.io/badge/国内官网-流光AI%20pixgt.cn-2563EB?style=for-the-badge" alt="流光AI 国内官网"></a>
-  <a href="https://docs.pixgt.cn"><img src="https://img.shields.io/badge/国内%20API%20文档-docs.pixgt.cn-0284C7?style=for-the-badge" alt="国内 API 文档"></a>
-  <a href="https://www.pixgt.com"><img src="https://img.shields.io/badge/国际官网-PixGT%20pixgt.com-1D4ED8?style=for-the-badge" alt="PixGT 国际官网"></a>
-  <a href="https://docs.pixgt.com"><img src="https://img.shields.io/badge/国际%20API%20文档-docs.pixgt.com-0EA5E9?style=for-the-badge" alt="国际 API 文档"></a>
+  <a href="https://www.pixgt.cn/"><img src="https://img.shields.io/badge/免费试用-流光AI%20pixgt.cn-2563EB?style=for-the-badge" alt="流光AI 官网免费试用与每日免费额度"></a>
+  <a href="https://app.pixgt.cn/"><img src="https://img.shields.io/badge/充值与API-工作台开通-0284C7?style=for-the-badge" alt="流光AI 充值算力与开通企业 API"></a>
+  <a href="https://www.pixgt.com/pricing/"><img src="https://img.shields.io/badge/国际定价-pixgt.com-1D4ED8?style=for-the-badge" alt="PixGT 国际官网定价页"></a>
+  <a href="https://docs.pixgt.cn/"><img src="https://img.shields.io/badge/API文档-docs.pixgt.cn-0F172A?style=for-the-badge" alt="流光AI Open API 文档"></a>
 </p>
 
 <p align="center">
   <a href="#demos">视频演示</a> ·
   <a href="#showcase">全功能效果展廊</a> ·
-  <a href="#agents">支持 Agent</a> ·
+  <a href="#pricing">免费额度与购买</a> ·
   <a href="#quick-start">快速开始</a> ·
   <a href="#architecture">工作原理</a> ·
   <a href="#cli-reference">命令与安全</a> ·
@@ -45,6 +47,11 @@
 [English](README.md) · **简体中文**
 
 </div>
+
+> [!TIP]
+> **每日免费试用额度 · 算力充值与开通 API 请前往官网**
+> 登录 **[流光AI 官网（`www.pixgt.cn`）](https://www.pixgt.cn/)** / **[流光AI 网页工作台（`app.pixgt.cn`）](https://app.pixgt.cn/)** 每天均可领取 **50 点每日免费额度**（新用户另享新人体验算力），可直接在线体验商品套图、服装套图与 AI 短视频。
+> 如需**购买/充值算力包**，或开通**企业版获取 Open API Key（`pixgt_cn_` / `pixgt_gl_`）** 用于本仓库 CLI 与 AI Agent 自动化生产，请前往 **[流光AI 官网与工作台开通 →](https://www.pixgt.cn/)**（出海 / 国际版用户请访问 **[PixGT 国际官网与公开定价页 →](https://www.pixgt.com/pricing/)**）。
 
 ---
 
@@ -122,26 +129,30 @@
 <table width="100%">
 <tr>
 <td width="50%" valign="top">
-<img src="docs/assets/showcase-suite-beauty-zh.webp" width="100%" alt="流光AI 商品套图 美妆护肤案例"><br>
+<a href="https://www.pixgt.cn/solutions/ai-product-image/"><img src="docs/assets/showcase-suite-beauty-zh.webp" width="100%" alt="流光AI 商品套图 美妆护肤案例"></a><br>
 <strong>美妆护肤 · 一键出整套详情素材</strong><br>
-1 张白底瓶装图 → 晨光浴室场景图、真人自然手持图、泵头质感特写、精致平铺图，一次并发到位。
+1 张白底瓶装图 → 晨光浴室场景图、真人自然手持图、泵头质感特写、精致平铺图，一次并发到位。<br>
+<a href="https://www.pixgt.cn/solutions/ai-product-image/">查看 AI 商品套图解决方案 →</a>
 </td>
 <td width="50%" valign="top">
-<img src="docs/assets/showcase-suite-3c-zh.webp" width="100%" alt="流光AI 商品套图 3C 数码耳机案例"><br>
+<a href="https://www.pixgt.cn/platforms/amazon-product-image/"><img src="docs/assets/showcase-suite-3c-zh.webp" width="100%" alt="流光AI 商品套图 3C 数码耳机案例"></a><br>
 <strong>3C 数码 · 全视角主图与卖点套图</strong><br>
-1 张无线耳机图 → 办公桌面场景、真人佩戴特写、做工材质细节、光影创意主图，自动匹配平台尺寸与 18 国语言。
+1 张无线耳机图 → 办公桌面场景、真人佩戴特写、做工材质细节、光影创意主图，自动匹配平台尺寸与 18 国语言。<br>
+<a href="https://www.pixgt.cn/platforms/amazon-product-image/">查看多平台商品图规范指南 →</a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="docs/assets/showcase-suite-footwear-zh.webp" width="100%" alt="流光AI 商品套图 鞋服运动案例"><br>
+<a href="https://www.pixgt.cn/tools/shoe-on-feet/"><img src="docs/assets/showcase-suite-footwear-zh.webp" width="100%" alt="流光AI 商品套图 鞋服运动案例"></a><br>
 <strong>鞋靴运动 · 上脚实拍与营销大片</strong><br>
-1 张白底跑鞋图 → 真人上脚图、街头漫步场景、网面纹理细节、高点击创意主图，快速覆盖新品测款。
+1 张白底跑鞋图 → 真人上脚图、街头漫步场景、网面纹理细节、高点击创意主图，快速覆盖新品测款。<br>
+<a href="https://www.pixgt.cn/tools/shoe-on-feet/">在线体验 AI 鞋子上脚图工具 →</a>
 </td>
 <td width="50%" valign="top">
-<img src="docs/assets/showcase-commercial-zh.webp" width="100%" alt="流光AI 自由商拍生图与参考图编辑案例"><br>
+<a href="https://www.pixgt.cn/tools/product-scene/"><img src="docs/assets/showcase-commercial-zh.webp" width="100%" alt="流光AI 自由商拍生图与参考图编辑案例"></a><br>
 <strong>自由商拍生图与参考图编辑（<code>pixgt image</code>）</strong><br>
-传入 1～10 张参考图与自然语言描述，精准保留商品本体，自由生成大理石清晨暖光、街头模特大片与精准像素海报（<code>WxH</code>）。
+传入 1～10 张参考图与自然语言描述，精准保留商品本体，自由生成大理石清晨暖光、街头模特大片与精准像素海报（<code>WxH</code>）。<br>
+<a href="https://www.pixgt.cn/tools/product-scene/">在线体验 AI 商品换场景工具 →</a>
 </td>
 </tr>
 </table>
@@ -239,6 +250,22 @@ flowchart TD
 
 ---
 
+<a id="pricing"></a>
+
+## 免费额度、算力充值与 API 开通方式
+
+`pixgt-skills` 开源代码本身遵循 MIT 协议免费使用；实际云端生图与视频渲染基于 [流光AI](https://www.pixgt.cn/) / [PixGT](https://www.pixgt.com/) 算力点数计费：
+
+| 使用方式 | 包含权益 | 官网直达入口 |
+| :--- | :--- | :--- |
+| **每日免费试用（网页端）** | 每天登录即赠 **50 点每日免费算力** + 新人体验点数，可直接在浏览器试用商品套图、服装套图、短视频与 20+ 视觉工具 | [**前往流光AI 官网免费试用 →**](https://www.pixgt.cn/) · [打开网页工作台](https://app.pixgt.cn/) |
+| **按需充值算力包** | 灵活动态充值，单张/每秒价格透明、高清 4K 与无水印交付，满足日常测款与上新需求 | [**前往工作台充值购买 →**](https://app.pixgt.cn/) · [国际版公开定价 →](https://www.pixgt.com/pricing/) |
+| **企业版（开通 Open API v1 + CLI）** | 解锁 **企业 API Key（`pixgt_cn_` / `pixgt_gl_`）** 用于 `pixgt-skills` 自动化调用、团队共享算力池、更高并发与 Webhook，**与站内同价计费** | [**开通企业版获取 API Key →**](https://www.pixgt.cn/) · [PixGT 国际版定价 →](https://www.pixgt.com/pricing/) |
+
+> **零盲扣保障**：CLI 内所有生成命令（`suite`、`image`、`video`、`batch`）均支持 `--estimate-only` 免费预估精准扣点，确认后再正式扣费生产。
+
+---
+
 <a id="quick-start"></a>
 
 ## 快速开始
@@ -261,7 +288,7 @@ python3 skills/pixgt/scripts/pixgt.py --help
 
 ### 2. 配置企业 API Key
 
-在企业管理面板 →「**开发者 / API**」签发企业 API Key 并写入环境变量。CLI 会根据 Key 前缀自动路由国内或海外集群，**无需单独设置区域或 Base URL**：
+前往 [**流光AI 官网（`www.pixgt.cn`）**](https://www.pixgt.cn/) / [**网页工作台（`app.pixgt.cn`）**](https://app.pixgt.cn/)（出海版访问 [**PixGT 定价页（`www.pixgt.com/pricing`）**](https://www.pixgt.com/pricing/)）开通企业版并充值算力，在企业管理面板 →「**开发者 / API**」签发企业 API Key 并写入环境变量。CLI 会根据 Key 前缀自动路由国内或海外集群，**无需单独设置区域或 Base URL**：
 
 ```bash
 # 国内版（流光AI：自动路由至 https://api.pixgt.cn/open/v1）
@@ -362,12 +389,28 @@ python3 scripts/security_check.py
 python3 -m unittest discover -s tests -v
 ```
 
-## 相关链接与支持
+## 官网入口、定价与核心专题资源
 
-- **国内站（流光AI）**：[www.pixgt.cn](https://www.pixgt.cn) · [网页工作台](https://app.pixgt.cn) · [国内 API 文档](https://docs.pixgt.cn)
-- **国际站（PixGT）**：[www.pixgt.com](https://www.pixgt.com) · [Web App](https://app.pixgt.com) · [国际 API 文档](https://docs.pixgt.com)
-- **服装套图专题页**：[国内流光AI 服装套图](https://www.pixgt.cn/solutions/ai-apparel-suite/) · [Global Apparel Set](https://www.pixgt.com/solutions/ai-apparel-suite/)
-- **技术支持**：support@pixgt.com
+| 资源类别 | 国内站（**流光AI**） | 国际站（**PixGT**） |
+| :--- | :--- | :--- |
+| **官网首页（每日免费额度）** | [流光AI 电商 AI 视觉官网（`www.pixgt.cn`）](https://www.pixgt.cn/) | [PixGT AI E-Commerce Visual Studio（`www.pixgt.com`）](https://www.pixgt.com/) |
+| **工作台充值 / 企业版与定价** | [流光AI 网页工作台（`app.pixgt.cn`）](https://app.pixgt.cn/) | [PixGT 国际定价页（`www.pixgt.com/pricing`）](https://www.pixgt.com/pricing/) · [Web Studio](https://app.pixgt.com/) |
+| **Open API v1 开发者文档** | [流光AI 开放平台文档（`docs.pixgt.cn`）](https://docs.pixgt.cn/) | [PixGT Open API Docs（`docs.pixgt.com`）](https://docs.pixgt.com/) |
+| **核心解决方案专题** | [AI 商品套图](https://www.pixgt.cn/solutions/ai-product-image/) · [AI 服装套图](https://www.pixgt.cn/solutions/ai-apparel-suite/) · [AI 服装试穿](https://www.pixgt.cn/solutions/ai-clothing-try-on/) | [AI Product Photography](https://www.pixgt.com/solutions/ai-product-image/) · [AI Apparel Set](https://www.pixgt.com/solutions/ai-apparel-suite/) · [AI Virtual Try-On](https://www.pixgt.com/solutions/ai-clothing-try-on/) |
+| **20+ 在线工具与平台指南** | [20+ 电商 AI 视觉工具](https://www.pixgt.cn/tools/) · [亚马逊商品图指南](https://www.pixgt.cn/platforms/amazon-product-image/) | [All 20+ AI Tools](https://www.pixgt.com/tools/) · [Amazon Guide](https://www.pixgt.com/platforms/amazon-product-image/) · [TikTok Shop Guide](https://www.pixgt.com/platforms/tiktok-shop-product-image/) |
+
+- **商务合作与技术支持**：support@pixgt.com
+
+---
+
+<p align="center">
+  由 <a href="https://www.pixgt.cn/"><strong>流光AI</strong></a> &amp; <a href="https://www.pixgt.com/"><strong>PixGT</strong></a> 官方维护 ·
+  <a href="https://app.pixgt.cn/"><strong>每日免费试用 &amp; 充值</strong></a> ·
+  <a href="https://www.pixgt.com/pricing/"><strong>国际版定价</strong></a> ·
+  <a href="https://www.pixgt.cn/tools/"><strong>20+ 在线工具</strong></a> ·
+  <a href="https://docs.pixgt.cn/"><strong>API 文档</strong></a> ·
+  <a href="https://github.com/pixgt-ai/pixgt-skills"><strong>点亮 GitHub Star ★</strong></a>
+</p>
 
 ## 开源协议
 

@@ -1,16 +1,18 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-en-dark.png">
-    <img src="docs/assets/logo-en-light.png" width="380" alt="PixGT Skills — E-Commerce Visual AI">
-  </picture>
+  <a href="https://www.pixgt.com/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-en-dark.png">
+      <img src="docs/assets/logo-en-light.png" width="380" alt="PixGT Skills — AI E-Commerce Visual Studio">
+    </picture>
+  </a>
 </p>
 
 <p align="center">
-  <strong>Give any AI coding agent studio-grade e-commerce product photography, showcase videos, and batch SKU visual pipelines.</strong>
+  <strong>Give any AI coding agent studio-grade e-commerce product photography, showcase videos, and batch SKU visual pipelines — powered by <a href="https://www.pixgt.com/">PixGT</a> &amp; <a href="https://www.pixgt.cn/">流光AI</a>.</strong>
 </p>
 
 <p align="center">
-  <a href="https://www.pixgt.com"><img src="docs/assets/hero-banner-en.webp" width="100%" alt="PixGT Skills — One-Click E-Commerce Product Suites, Commercial Photography, Apparel Lookbooks & AI Showcase Videos via Agent Skill and Zero-Dependency Python CLI"></a>
+  <a href="https://www.pixgt.com/"><img src="docs/assets/hero-banner-en.webp" width="100%" alt="PixGT Skills — One-Click E-Commerce Product Suites, Commercial Photography, Apparel Lookbooks & AI Showcase Videos via Agent Skill and Zero-Dependency Python CLI"></a>
 </p>
 
 <p align="center">
@@ -24,16 +26,16 @@
 </p>
 
 <p align="center">
-  <a href="https://www.pixgt.com"><img src="https://img.shields.io/badge/Global-pixgt.com-1D4ED8?style=for-the-badge" alt="PixGT Global"></a>
-  <a href="https://www.pixgt.cn"><img src="https://img.shields.io/badge/China-流光AI%20pixgt.cn-2563EB?style=for-the-badge" alt="流光AI China"></a>
-  <a href="https://docs.pixgt.com"><img src="https://img.shields.io/badge/Docs-docs.pixgt.com-0EA5E9?style=for-the-badge" alt="Global API Docs"></a>
-  <a href="https://docs.pixgt.cn"><img src="https://img.shields.io/badge/中文文档-docs.pixgt.cn-0284C7?style=for-the-badge" alt="China API Docs"></a>
+  <a href="https://www.pixgt.com/"><img src="https://img.shields.io/badge/Try%20Free-www.pixgt.com-2563EB?style=for-the-badge" alt="PixGT Official Website — Free Daily Credits"></a>
+  <a href="https://www.pixgt.com/pricing/"><img src="https://img.shields.io/badge/Pricing%20%26%20API-Get%20Key-0284C7?style=for-the-badge" alt="PixGT Pricing & Enterprise API Plans"></a>
+  <a href="https://www.pixgt.cn/"><img src="https://img.shields.io/badge/China-流光AI%20pixgt.cn-1D4ED8?style=for-the-badge" alt="流光AI Mainland China Official Website"></a>
+  <a href="https://docs.pixgt.com/"><img src="https://img.shields.io/badge/API%20Docs-docs.pixgt.com-0F172A?style=for-the-badge" alt="PixGT Open API Documentation"></a>
 </p>
 
 <p align="center">
   <a href="#demos">Video Demos</a> ·
   <a href="#showcase">Showcase Gallery</a> ·
-  <a href="#agents">Supported Agents</a> ·
+  <a href="#pricing">Free Credits &amp; Pricing</a> ·
   <a href="#quick-start">Quick Start</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#cli-reference">CLI &amp; Safety</a> ·
@@ -45,6 +47,11 @@
 **English** · [简体中文](README_CN.md)
 
 </div>
+
+> [!TIP]
+> **Free Daily Credits on Web · Credit Top-Ups & Enterprise API on Our Official Website**
+> Every registered account on **[PixGT Official Website (`www.pixgt.com`)](https://www.pixgt.com/)** / **[PixGT Web Studio](https://app.pixgt.com/)** receives **daily free credits (50 credits/day)** plus new-user bonus credits to try AI product suites, Apparel Set, and showcase videos right in the browser.
+> Need to **purchase credit packs** or activate an **Enterprise plan to issue Open API v1 keys (`pixgt_gl_` / `pixgt_cn_`)** for this CLI & AI Agent skill? Visit **[PixGT Pricing & Plans (`www.pixgt.com/pricing`) →](https://www.pixgt.com/pricing/)** (Mainland China: **[流光AI Official Website (`www.pixgt.cn`) →](https://www.pixgt.cn/)**).
 
 ---
 
@@ -122,26 +129,30 @@ Every visual below is generated directly from a single raw product photo — rea
 <table width="100%">
 <tr>
 <td width="50%" valign="top">
-<img src="docs/assets/showcase-suite-beauty-en.webp" width="100%" alt="PixGT Product Suite Skincare Example"><br>
+<a href="https://www.pixgt.com/solutions/ai-product-image/"><img src="docs/assets/showcase-suite-beauty-en.webp" width="100%" alt="PixGT Product Suite Skincare Example"></a><br>
 <strong>Skincare &amp; Cosmetics · Full Listing Suite</strong><br>
-1 white-background bottle → sunlit bathroom lifestyle, realistic model in-hand shot, macro pump detail, and editorial flat-lay in one concurrent task.
+1 white-background bottle → sunlit bathroom lifestyle, realistic model in-hand shot, macro pump detail, and editorial flat-lay in one concurrent task.<br>
+<a href="https://www.pixgt.com/solutions/ai-product-image/">Explore AI Product Photography Suite →</a>
 </td>
 <td width="50%" valign="top">
-<img src="docs/assets/showcase-suite-3c-en.webp" width="100%" alt="PixGT Product Suite 3C Earbuds Example"><br>
+<a href="https://www.pixgt.com/platforms/amazon-product-image/"><img src="docs/assets/showcase-suite-3c-en.webp" width="100%" alt="PixGT Product Suite 3C Earbuds Example"></a><br>
 <strong>Consumer Electronics (3C) · Multi-Angle Suite</strong><br>
-1 earbuds photo → workspace lifestyle, natural on-model wear, craftsmanship close-up, and high-contrast creative hero — sized to marketplace presets automatically.
+1 earbuds photo → workspace lifestyle, natural on-model wear, craftsmanship close-up, and high-contrast creative hero — sized to marketplace presets automatically.<br>
+<a href="https://www.pixgt.com/platforms/amazon-product-image/">Amazon &amp; Marketplace Listing Guide →</a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
-<img src="docs/assets/showcase-suite-footwear-en.webp" width="100%" alt="PixGT Product Suite Footwear Example"><br>
+<a href="https://www.pixgt.com/tools/shoe-on-feet/"><img src="docs/assets/showcase-suite-footwear-en.webp" width="100%" alt="PixGT Product Suite Footwear Example"></a><br>
 <strong>Footwear &amp; Streetwear · Listing &amp; Ad Kit</strong><br>
-1 shoe packshot → natural on-foot wear, urban street lifestyle, knit-mesh detail close-up, and campaign hero visual ready for paid social and detail pages.
+1 shoe packshot → natural on-foot wear, urban street lifestyle, knit-mesh detail close-up, and campaign hero visual ready for paid social and detail pages.<br>
+<a href="https://www.pixgt.com/tools/shoe-on-feet/">Try AI Shoes On-Feet Tool →</a>
 </td>
 <td width="50%" valign="top">
-<img src="docs/assets/showcase-commercial-en.webp" width="100%" alt="PixGT Free-Form Commercial Photography Example"><br>
+<a href="https://www.pixgt.com/tools/product-scene/"><img src="docs/assets/showcase-commercial-en.webp" width="100%" alt="PixGT Free-Form Commercial Photography Example"></a><br>
 <strong>Free-Form Commercial Editing (<code>pixgt image</code>)</strong><br>
-Pass 1–10 reference images + natural language to place candles on sunlit marble or style handbags on street-editorial models at exact custom pixel dimensions (<code>WxH</code>).
+Pass 1–10 reference images + natural language to place candles on sunlit marble or style handbags on street-editorial models at exact custom pixel dimensions (<code>WxH</code>).<br>
+<a href="https://www.pixgt.com/tools/product-scene/">Try AI Product Scene Generator →</a>
 </td>
 </tr>
 </table>
@@ -237,6 +248,22 @@ flowchart TD
 
 ---
 
+<a id="pricing"></a>
+
+## Free Daily Credits, Pricing & Getting Your API Key
+
+`pixgt-skills` is free and MIT-licensed open-source software; image and video generations run on the [PixGT](https://www.pixgt.com/) / [流光AI](https://www.pixgt.cn/) cloud engine using account credits.
+
+| Access Tier | What You Get | Where to Start / Top Up |
+| :--- | :--- | :--- |
+| **Free Daily Quota (Web Studio)** | **50 free credits every day** on login + new-user bonus credits — test Product Suites, Apparel Set, AI Videos & 20+ tools directly in browser | [**Try Free at www.pixgt.com →**](https://www.pixgt.com/) · [Launch Web Studio](https://app.pixgt.com/) |
+| **Credit Packs (Pay-As-You-Go)** | Flexible credit top-ups with transparent per-image / per-second pricing, 4K outputs, watermark-free downloads & 90-day credit freeze protection | [**View Pricing & Top Up →**](https://www.pixgt.com/pricing/) |
+| **Enterprise Plan (Open API v1 + CLI)** | Unlocks **Enterprise API Keys (`pixgt_gl_` / `pixgt_cn_`)** for `pixgt-skills`, shared team balance, high concurrency & webhooks at the **exact same per-task point rates as Web Studio** | [**Upgrade & Get API Key →**](https://www.pixgt.com/pricing/) · [中国站流光AI开通 →](https://www.pixgt.cn/) |
+
+> **Zero surprise spend**: Every CLI generation command (`suite`, `image`, `video`, `batch`) supports `--estimate-only` to check exact point costs for free before spending a single credit.
+
+---
+
 <a id="quick-start"></a>
 
 ## Quick Start
@@ -259,7 +286,7 @@ python3 skills/pixgt/scripts/pixgt.py --help
 
 ### 2. Export Your Enterprise API Key
 
-Issue an Enterprise API Key in the Enterprise Console → **Developer / API**. The CLI automatically detects your region from the key prefix — no extra region flag or Base URL needed:
+Activate an Enterprise plan & top up credits at [**PixGT Pricing (`www.pixgt.com/pricing`)**](https://www.pixgt.com/pricing/) (or [**流光AI (`www.pixgt.cn`)**](https://www.pixgt.cn/) for Mainland China), then issue an Enterprise API Key in the Enterprise Console → **Developer / API**. The CLI automatically detects your region from the key prefix — no extra region flag or Base URL needed:
 
 ```bash
 # Global edition (PixGT: auto-routes to https://api.pixgt.com/open/v1)
@@ -361,12 +388,27 @@ python3 scripts/security_check.py
 python3 -m unittest discover -s tests -v
 ```
 
-## Links & Support
+## Official Website, Pricing & Resources
 
-- **Global Platform (PixGT)**: [www.pixgt.com](https://www.pixgt.com) · [Web App](https://app.pixgt.com) · [Open API Docs](https://docs.pixgt.com)
-- **Mainland China (流光AI)**: [www.pixgt.cn](https://www.pixgt.cn) · [网页应用](https://app.pixgt.cn) · [国内 API 文档](https://docs.pixgt.cn)
-- **Apparel Set Playbook**: [AI Apparel Set Solution](https://www.pixgt.com/solutions/ai-apparel-suite/) · [AI 服装套图专题页](https://www.pixgt.cn/solutions/ai-apparel-suite/)
-- **Contact**: support@pixgt.com
+| Resource | Global Edition (**PixGT**) | Mainland China (**流光AI**) |
+| :--- | :--- | :--- |
+| **Official Website (Free Daily Credits)** | [PixGT AI E-Commerce Visual Studio (`www.pixgt.com`)](https://www.pixgt.com/) | [流光AI 电商视觉官网 (`www.pixgt.cn`)](https://www.pixgt.cn/) |
+| **Web App / Credit Top-Ups & Enterprise** | [PixGT Pricing & Plans (`www.pixgt.com/pricing`)](https://www.pixgt.com/pricing/) · [Web Studio](https://app.pixgt.com/) | [流光AI 网页工作台 (`app.pixgt.cn`)](https://app.pixgt.cn/) |
+| **Open API v1 Documentation** | [PixGT Open API Docs (`docs.pixgt.com`)](https://docs.pixgt.com/) | [流光AI 开放平台文档 (`docs.pixgt.cn`)](https://docs.pixgt.cn/) |
+| **Flagship Playbooks** | [AI Product Photography](https://www.pixgt.com/solutions/ai-product-image/) · [AI Apparel Set](https://www.pixgt.com/solutions/ai-apparel-suite/) · [AI Virtual Try-On](https://www.pixgt.com/solutions/ai-clothing-try-on/) | [AI 商品套图](https://www.pixgt.cn/solutions/ai-product-image/) · [AI 服装套图](https://www.pixgt.cn/solutions/ai-apparel-suite/) · [AI 服装试穿](https://www.pixgt.cn/solutions/ai-clothing-try-on/) |
+| **20+ Online AI Tools & Platform Guides** | [All 20+ E-Commerce AI Tools](https://www.pixgt.com/tools/) · [Amazon Guide](https://www.pixgt.com/platforms/amazon-product-image/) · [TikTok Shop Guide](https://www.pixgt.com/platforms/tiktok-shop-product-image/) | [20+ 在线电商 AI 工具](https://www.pixgt.cn/tools/) · [亚马逊商品图指南](https://www.pixgt.cn/platforms/amazon-product-image/) |
+
+- **Support & Enterprise Inquiries**: support@pixgt.com
+
+---
+
+<p align="center">
+  Built by <a href="https://www.pixgt.com/"><strong>PixGT</strong></a> &amp; <a href="https://www.pixgt.cn/"><strong>流光AI</strong></a> ·
+  <a href="https://www.pixgt.com/pricing/"><strong>Pricing &amp; Enterprise API</strong></a> ·
+  <a href="https://www.pixgt.com/tools/"><strong>20+ AI Tools</strong></a> ·
+  <a href="https://docs.pixgt.com/"><strong>API Docs</strong></a> ·
+  <a href="https://github.com/pixgt-ai/pixgt-skills"><strong>Star on GitHub ★</strong></a>
+</p>
 
 ## License
 
