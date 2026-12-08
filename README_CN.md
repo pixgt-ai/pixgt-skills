@@ -65,7 +65,7 @@
 
 - **一键商品套图（`pixgt suite`）**：1～6 张商品原图并发产出 **8 大电商模块**（主图、卖点图、场景图、细节图、规格参数图、白底图、功能图、对比图），内置 **14 个海内外平台尺寸预设**、**18 国图片文案语言**与大促节日氛围主题。
 - **自由商拍生图与参考图编辑（`pixgt image`）**：支持 0～10 张参考图控品，自由生成大理石台面、外拍街景、品牌活动海报等商业大片，支持自定义像素尺寸（`WxH`）或 `1K / 2K / 4K`。
-- **AI 商品与服装展示短视频（`pixgt video`）**：商品图或首尾帧一键生成 `9:16` / `16:9` / `1:1` 带货短视频（`image_to_video`、`first_last_frame`、`reference`），直发抖音、小红书、TikTok Shop 与亚马逊主图视频。
+- **AI 商品与服装展示短视频（`pixgt video`）**：商品图或首尾帧一键生成 `9:16` / `16:9` / `1:1` 带货短视频（`image_to_video`、`first_last_frame`、`reference`），内置 **MAGI-2**（原生 `1080P` 有声）、**HappyWan**（最长 `45 秒` 音画同步）、**即梦 Seedance 2.5 / 2.5 Flash** 与 **海螺 3.0**（`2K` 立体声），直发抖音、小红书、TikTok Shop 与亚马逊主图视频。
 - **生产级安全与防重复扣费**：纯 Python 3.8+ 标准库（免 `pip install`）、API Key 仅走环境变量自动脱敏、所有生成支持 `--estimate-only` 免费预估点数、本地同图 SHA-256 自动去重、全链路 `Idempotency-Key` 幂等防重、部分失败 `retry-failed` 精准补跑、CSV/JSON 批量断点续跑。
 
 <a id="agents"></a>
@@ -187,12 +187,13 @@ python3 skills/pixgt/scripts/pixgt.py suite \
   --scene-hint "极简原木办公桌面，笔记本与咖啡杯旁，柔和自然窗光" \
   --ref SKU-EARBUDS-01 -o ./outputs/SKU-EARBUDS-01
 
-# 第三步：把场景图直接生成 5 秒竖屏带货短视频
+# 第三步：把场景图直接生成 5 秒原生 1080P 竖屏带货短视频
+# （也可选 happywan 2-45秒、seedance2.5-flash 480p/720p、hailuo3 768p/2k、seedance2.5）
 python3 skills/pixgt/scripts/pixgt.py video \
   -p "镜头缓慢环绕桌面上的白色无线耳机，柔和自然光扫过外壳，画面平稳" \
-  --model seedance2.0-fast --mode image_to_video \
+  --model magi2 --mode image_to_video \
   -i ./outputs/SKU-EARBUDS-01/SKU-EARBUDS-01_2_scene.png \
-  --duration 5 --aspect-ratio 9:16 --resolution 720p \
+  --duration 5 --aspect-ratio 9:16 --resolution 1080p \
   -o ./outputs/SKU-EARBUDS-01
 ```
 </details>
@@ -342,7 +343,7 @@ python3 skills/pixgt/scripts/pixgt.py batch ./skus.csv -o ./outputs/batch --resu
 | :--- | :--- | :--- |
 | `suite` | 一键电商商品套图 | 8 大模块（主图/卖点/场景/细节/规格/白底/功能/对比）、14 平台、18 语言、大促氛围 |
 | `image` | 自由商拍生图 / 编辑 | 0～10 张参考图、单次 1～4 张、精准 `WxH` 像素或 `1k / 2k / 4k` |
-| `video` | AI 商品与服装视频 | `image_to_video` / `first_last_frame` / `reference`（0～9 图）、9:16 / 16:9 / 1:1 |
+| `video` | AI 商品与服装视频 | 支持 `magi2`（1080P）、`happywan`（2–45 秒）、`seedance2.5-flash`、`seedance2.5`、`hailuo3`（2K）、`seedance2.0-fast/mini`；`image_to_video` / `first_last_frame` / `reference`（0～9 图） |
 | `batch` | 多 SKU 批量生产 | 受控并发、同图 SHA-256 去重、增量报告、`--resume` 断点续跑与 `--retry-partial` |
 | `retry-failed` | 部分失败模块补跑 | 对 `partially_succeeded` 套图**仅重跑失败模块**，不重复为已成功模块扣点 |
 | `estimate` | 免费价格预估 | 等同于任意生成命令加 `--estimate-only`（0 扣点） |

@@ -66,7 +66,22 @@ Choose **exactly one** form (mixing forms returns `400 invalid_parameter`):
 ## Image & Video Models
 
 - **Image tasks (`suite` / `image`)**: Do not pass a model parameter; the platform automatically selects the optimal model and bills by resolution tier (`1k` / `2k` / `4k`). Check live tier rates via `models --type image` or `--estimate-only`.
-- **Video tasks (`video`)**: `--model` is required (e.g. `seedance2.0-fast`, `seedance2.0-mini`, `seedance2.0`, `seedance2.5`, `hailuo3`). Run `python3 scripts/pixgt.py models --type video` to inspect live durations, resolutions, and per-second point pricing.
+- **Video tasks (`video`)**: `--model` is required. Run `python3 scripts/pixgt.py models --type video` to inspect live durations, resolutions, and per-second point pricing.
+
+### Active Video Models (Reference)
+
+| `model` ID | Display Name | Resolutions & Rate (pts/sec) | Duration | `--enhance` (+2 pt/s) | Best For |
+| :--- | :--- | :--- | :--- | :---: | :--- |
+| `magi2` | MAGI-2 | **`1080p`: 20** (fixed) | `4–30s` | No | **Recommended default**: native 1080p 25fps + synced audio, best 1080p value, supports human models |
+| `happywan` | HappyWan | `480p`: 15 · **`720p`: 25** · `1080p`: 40 | `2–45s` | Yes (480p/720p) | Ultra-long clips up to 45s + synced audio, strong product/subject consistency, supports human models |
+| `hailuo3` | Hailuo 3 | **`768p`: 20** · `2k`: 30 | `4–15s` | Yes (768p) | Native 2K output + built-in stereo audio |
+| `seedance2.5-flash` | Seedance 2.5 Flash | `480p`: 20 · **`720p`: 35** | `4–30s` | Yes (480p/720p) | Fast 2.5 generation with synced audio (no 1080p; replaces retired `seedance2.0`) |
+| `seedance2.5` | Seedance 2.5 | `480p`: 25 · **`720p`: 50** · `1080p`: 110 | `4–30s` | Yes (480p/720p) | Flagship 2.5 quality up to 1080p and 30s long-form clips |
+| `seedance2.0-fast` | Seedance 2.0 Fast | `480p`: 12 · **`720p`: 25** · `1080p`: 55 | `4–15s` | Yes (480p/720p) | Balanced speed & quality for short product clips |
+| `seedance2.0-mini` | Seedance 2.0 Mini | `480p`: 10 · **`720p`: 20** · `1080p`: 35 | `4–15s` | Yes (480p/720p) | Low-cost option for high-volume creative testing |
+
+- Bold resolutions mark each model's default. All models above support `reference` (0–9 images), `image_to_video` (1 image), and `first_last_frame` (2 images), with aspect ratios `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`.
+- **Legacy compatibility**: Retired `seedance2.0` is hidden from `models --type video`; existing callers passing `seedance2.0` are transparently upgraded to `seedance2.5-flash` (`1080p` falls back to `720p`).
 
 ## Watermark Behavior (`--watermark` / `watermark`)
 

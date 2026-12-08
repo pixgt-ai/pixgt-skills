@@ -35,15 +35,16 @@ python3 scripts/pixgt.py suite \
   -o ./outputs/SKU-GRINDER-01 \
   --json
 
-# 4. Turn the generated scene image into a 5-second vertical product video
+# 4. Turn the generated scene image into a 5-second vertical 1080p product video
+#    (Other models: happywan 2-45s, seedance2.5-flash 480p/720p, hailuo3 768p/2k, seedance2.5)
 python3 scripts/pixgt.py video \
   -p "Smooth camera push-in on the portable coffee grinder, warm morning light across brushed metal" \
-  --model seedance2.0-fast \
+  --model magi2 \
   --mode image_to_video \
   -i ./outputs/SKU-GRINDER-01/SKU-GRINDER-01_2_scene.png \
   --duration 5 \
   --aspect-ratio 9:16 \
-  --resolution 720p \
+  --resolution 1080p \
   --ref SKU-GRINDER-01-VID \
   -o ./outputs/SKU-GRINDER-01 \
   --json

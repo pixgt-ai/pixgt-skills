@@ -1570,7 +1570,22 @@ def format_models(data: Dict[str, Any]) -> str:
             price_str = ", ".join(f"{k}:{v}pt/s" for k, v in pps.items())
         else:
             price_str = "-"
-        lines.append(f"- {m.get('id')} [{m.get('type')}] ({label}) | {price_str}")
+        extra = ""
+        if m.get("type") == "video":
+            caps = m.get("capabilities") or {}
+            parts: List[str] = []
+            durs = caps.get("durations")
+            if isinstance(durs, dict) and durs.get("min") is not None and durs.get("max") is not None:
+                parts.append(f"{durs['min']}-{durs['max']}s")
+            elif isinstance(durs, list) and durs:
+                parts.append("/".join(str(x) for x in durs) + "s")
+            if caps.get("default_resolution"):
+                parts.append(f"default={caps['default_resolution']}")
+            if "enhance" in caps:
+                parts.append(f"enhance={'yes' if caps['enhance'] else 'no'}")
+            if parts:
+                extra = " | " + ", ".join(parts)
+        lines.append(f"- {m.get('id')} [{m.get('type')}] ({label}) | {price_str}{extra}")
     return "\n".join(lines)
 
 
@@ -2351,7 +2366,7 @@ def build_parser() -> argparse.ArgumentParser:
     # video
     p_vid = sub.add_parser("video", help="Product / creative video generation (video_generation).")
     p_vid.add_argument("-p", "--prompt", required=True, help="Video motion/scene prompt (1..4000 chars).")
-    p_vid.add_argument("--model", required=True, help="Video model ID, e.g. seedance2.0-fast or hailuo3 (run 'models --type video').")
+    p_vid.add_argument("--model", required=True, help="Video model ID, e.g. magi2, happywan, seedance2.5-flash, or hailuo3 (run 'models --type video').")
     p_vid.add_argument("--mode", choices=list(VIDEO_MODES), default="reference", help="Video mode: reference (0..9 imgs), image_to_video (1 img), first_last_frame (2 imgs).")
     p_vid.add_argument("-i", "--image", action="append", default=[], help="Input frame/reference image(s): local path, asset_id, or https URL.")
     p_vid.add_argument("--duration", type=int, help="Video duration in seconds (see model capabilities).")

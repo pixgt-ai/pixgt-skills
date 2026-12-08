@@ -142,6 +142,30 @@ def _make_handler(state: _MockServerState):
                                 "pricing": {"unit": "image", "points": {"auto": 10, "1k": 10, "2k": 15, "4k": 20}},
                             },
                             {
+                                "id": "magi2",
+                                "object": "model",
+                                "type": "video",
+                                "display_name": {"zh": "MAGI-2", "en": "MAGI-2"},
+                                "capabilities": {"durations": {"min": 4, "max": 30}, "default_resolution": "1080p", "enhance": False},
+                                "pricing": {"unit": "second", "points_per_second": {"1080p": 20}},
+                            },
+                            {
+                                "id": "happywan",
+                                "object": "model",
+                                "type": "video",
+                                "display_name": {"zh": "HappyWan", "en": "HappyWan"},
+                                "capabilities": {"durations": {"min": 2, "max": 45}, "default_resolution": "720p", "enhance": True},
+                                "pricing": {"unit": "second", "points_per_second": {"480p": 15, "720p": 25, "1080p": 40}},
+                            },
+                            {
+                                "id": "seedance2.5-flash",
+                                "object": "model",
+                                "type": "video",
+                                "display_name": {"zh": "即梦 Seedance 2.5 Flash", "en": "Seedance 2.5 Flash"},
+                                "capabilities": {"durations": {"min": 4, "max": 30}, "default_resolution": "720p", "enhance": True},
+                                "pricing": {"unit": "second", "points_per_second": {"480p": 20, "720p": 35}},
+                            },
+                            {
                                 "id": "seedance2.0-fast",
                                 "object": "model",
                                 "type": "video",
@@ -482,6 +506,67 @@ class SecurityAndValidationTests(unittest.TestCase):
                 enhance=True,
                 watermark=True,
             )
+        # New video models (magi2 / happywan / seedance2.5-flash)
+        magi_payload = pixgt.build_video_generation_payload(
+            prompt="orbit",
+            model="magi2",
+            mode="image_to_video",
+            images=[{"url": "https://example.com/a.png"}],
+            duration=10,
+            aspect_ratio="9:16",
+            resolution="1080p",
+        )
+        self.assertEqual(magi_payload["input"]["model"], "magi2")
+        self.assertEqual(magi_payload["input"]["resolution"], "1080p")
+        self.assertEqual(magi_payload["input"]["duration"], 10)
+        with self.assertRaises(pixgt.PixGTError):
+            pixgt.build_video_generation_payload(
+                prompt="orbit", model="magi2", resolution="1080p", enhance=True
+            )
+        hw_payload = pixgt.build_video_generation_payload(
+            prompt="long narrative",
+            model="happywan",
+            duration=45,
+            resolution="720p",
+            enhance=True,
+        )
+        self.assertEqual(hw_payload["input"]["model"], "happywan")
+        self.assertEqual(hw_payload["input"]["duration"], 45)
+        self.assertTrue(hw_payload["input"]["enhance"])
+        sf_payload = pixgt.build_video_generation_payload(
+            prompt="morph",
+            model="seedance2.5-flash",
+            mode="first_last_frame",
+            images=[{"url": "https://example.com/a.png"}, {"url": "https://example.com/b.png"}],
+            duration=15,
+            resolution="720p",
+        )
+        self.assertEqual(sf_payload["input"]["model"], "seedance2.5-flash")
+        self.assertEqual(sf_payload["input"]["mode"], "first_last_frame")
+
+    def test_format_models_includes_video_capabilities(self) -> None:
+        text = pixgt.format_models(
+            {
+                "data": [
+                    {
+                        "id": "magi2",
+                        "type": "video",
+                        "display_name": {"zh": "MAGI-2", "en": "MAGI-2"},
+                        "capabilities": {"durations": {"min": 4, "max": 30}, "default_resolution": "1080p", "enhance": False},
+                        "pricing": {"unit": "second", "points_per_second": {"1080p": 20}},
+                    },
+                    {
+                        "id": "happywan",
+                        "type": "video",
+                        "display_name": {"zh": "HappyWan", "en": "HappyWan"},
+                        "capabilities": {"durations": {"min": 2, "max": 45}, "default_resolution": "720p", "enhance": True},
+                        "pricing": {"unit": "second", "points_per_second": {"480p": 15, "720p": 25, "1080p": 40}},
+                    },
+                ]
+            }
+        )
+        self.assertIn("magi2 [video] (MAGI-2) | 1080p:20pt/s | 4-30s, default=1080p, enhance=no", text)
+        self.assertIn("happywan [video] (HappyWan) | 480p:15pt/s, 720p:25pt/s, 1080p:40pt/s | 2-45s, default=720p, enhance=yes", text)
 
     def test_webhook_signature_verification(self) -> None:
         secret = "test_webhook_secret_unit"

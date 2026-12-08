@@ -65,7 +65,7 @@ Turn raw product photos into marketplace-ready image suites, editorial commercia
 
 - **One Photo → Full Listing Suite (`pixgt suite`)**: Generate up to **8 structured e-commerce modules** (`main_image`, `selling_points`, `scene`, `detail`, `spec`, `white_background`, `features`, `comparison`) across **14 marketplaces** and **18 languages** in a single concurrent task.
 - **Commercial Photography & Reference Editing (`pixgt image`)**: Place products into custom editorial scenes, adjust lighting, or generate styled ad creatives from 0–10 reference images at exact pixel dimensions (`WxH`) or `1K / 2K / 4K`.
-- **AI Product & Fashion Showcase Videos (`pixgt video`)**: Transform product or lookbook images into ready-to-post `9:16` / `16:9` / `1:1` showcase videos (`image_to_video`, `first_last_frame`, `reference`) for TikTok, Amazon Hero Video, Reels, and DTC storefronts.
+- **AI Product & Fashion Showcase Videos (`pixgt video`)**: Transform product or lookbook images into ready-to-post `9:16` / `16:9` / `1:1` showcase videos (`image_to_video`, `first_last_frame`, `reference`) powered by **MAGI-2** (native `1080p` + audio), **HappyWan** (up to `45s` + audio), **Seedance 2.5 / 2.5 Flash**, and **Hailuo 3** (`2K` + stereo audio) — ready for TikTok, Amazon Hero Video, Reels, and DTC storefronts.
 - **Production-Grade Safety Built In**: Pure Python 3.8+ standard library (zero `pip install`), strict env-only `PIXGT_API_KEY`, free `--estimate-only` dry runs, SHA-256 upload deduplication, automatic `Idempotency-Key` anti-double-charge protection, partial-failure `retry-failed`, and resumable CSV/JSON `batch` processing.
 
 <a id="agents"></a>
@@ -185,12 +185,13 @@ python3 skills/pixgt/scripts/pixgt.py suite \
   --spec-size 6.1x4.5x2.4:cm \
   --ref SKU-EARBUDS-01 -o ./outputs/SKU-EARBUDS-01
 
-# 3. Turn the generated scene shot into a vertical product video
+# 3. Turn the generated scene shot into a native 1080p vertical product video
+#    (Also try: happywan 2-45s, seedance2.5-flash 480p/720p, hailuo3 768p/2k, seedance2.5)
 python3 skills/pixgt/scripts/pixgt.py video \
   -p "Smooth orbital camera movement around wireless earbuds on minimalist oak desk, warm daylight" \
-  --model seedance2.0-fast --mode image_to_video \
+  --model magi2 --mode image_to_video \
   -i ./outputs/SKU-EARBUDS-01/SKU-EARBUDS-01_2_scene.png \
-  --duration 5 --aspect-ratio 9:16 --resolution 720p \
+  --duration 5 --aspect-ratio 9:16 --resolution 1080p \
   -o ./outputs/SKU-EARBUDS-01
 ```
 </details>
@@ -340,7 +341,7 @@ Pass `--json` on any command for clean machine-readable JSON on `stdout` (progre
 | :--- | :--- | :--- |
 | `suite` | E-commerce product image suite | 8 modules (`main_image`, `selling_points`, `scene`, `detail`, `spec`, `white_background`, `features`, `comparison`), 14 platforms, 18 languages, festival themes |
 | `image` | Free-form commercial image / edit | 0–10 reference images, 1–4 outputs, exact `WxH` or `1k / 2k / 4k` |
-| `video` | AI product & fashion showcase video | `image_to_video`, `first_last_frame`, `reference` (0–9 images), 9:16 / 16:9 / 1:1 |
+| `video` | AI product & fashion showcase video | `magi2` (1080p), `happywan` (2–45s), `seedance2.5-flash`, `seedance2.5`, `hailuo3` (2K), `seedance2.0-fast/mini`; `image_to_video` / `first_last_frame` / `reference` (0–9 images) |
 | `batch` | Multi-SKU CSV / JSON runner | Bounded concurrency, SHA-256 upload dedup, incremental report, `--resume` & `--retry-partial` |
 | `retry-failed` | Partial-failure module recovery | Re-runs **only** retryable failed modules on `partially_succeeded` suites (no re-paying for succeeded images) |
 | `estimate` | Free pre-flight cost dry-run | Identical to adding `--estimate-only` on any generation command (0 points charged) |

@@ -99,25 +99,33 @@ python3 scripts/pixgt.py image \
 
 ### 3. Product Showcase Video (`video`)
 
-First inspect available video models and their allowed durations/resolutions (`models --type video`):
+First inspect live available video models and their allowed durations/resolutions (`models --type video`):
 
 ```bash
 python3 scripts/pixgt.py video \
   -p "Slow cinematic orbit around wireless earbuds on minimalist desk, soft natural light" \
-  --model seedance2.0-fast \
+  --model magi2 \
   --mode image_to_video \
   -i ./outputs/SKU-EARBUDS-01/SKU-EARBUDS-01_0_main_image.png \
   --duration 5 \
   --aspect-ratio 9:16 \
-  --resolution 720p \
+  --resolution 1080p \
   --save-cover \
   -o ./outputs/video \
   --json
 ```
 
+Quick model guide (always treat `models --type video` as the live source of truth):
+- `magi2` (MAGI-2): Native `1080p` 25fps + synced audio, `4–30s`, `20 pts/s` — high-value default for crisp `1080p` product & human-model videos (fixed `1080p`, no `--enhance`).
+- `happywan` (HappyWan): `480p` / `720p` (default) / `1080p`, ultra-long `2–45s` + synced audio (`15` / `25` / `40 pts/s`) — strong product/subject consistency and longer narrative clips.
+- `hailuo3` (Hailuo 3): `768p` (default, `20 pts/s`) / native `2k` (`30 pts/s`), `4–15s`, built-in stereo audio.
+- `seedance2.5-flash` (Seedance 2.5 Flash): `480p` / `720p` (default, no `1080p`), `4–30s`, fast 2.5 generation with synced audio (`20` / `35 pts/s`; replaces retired `seedance2.0`).
+- `seedance2.5` (`4–30s`, flagship 2.5 up to `1080p`), `seedance2.0-fast` / `seedance2.0-mini` (`4–15s`, fast/budget clips).
+
 Video constraints to respect:
 - `--mode`: `reference` (0–9 images), `image_to_video` (exactly 1 first-frame image), `first_last_frame` (exactly 2 images: first frame, then last frame).
-- `--enhance` cannot be used with `1080p`/`2k` or combined with `--watermark`.
+- `--enhance` cannot be used with `1080p`/`2k` (including `magi2`, which is fixed `1080p`) or combined with `--watermark`.
+- `seedance2.5-flash` supports `480p` and `720p` only (do not pass `--resolution 1080p`).
 - `--watermark` on videos is only supported in `--region cn` and adds burn-in time; default is `false` (no visible watermark).
 
 ### 4. Batch SKU Production (`batch`)
